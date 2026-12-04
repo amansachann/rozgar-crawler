@@ -18,6 +18,8 @@ from .config import Target, load_filters, load_targets
 from .filters import Filters
 from .http import FetchError, RateLimited, make_client
 from .models import Job
+from .notify import messages
+from .notify.telegram import Telegram
 from .state import State, now_utc
 
 MAX_IN_FLIGHT = 15
@@ -142,12 +144,83 @@ def write_output(name: str, value) -> None:
             fh.write(f"{name}={value}\n")
 
 
+def health_alerts(results: list[Result], state: State) -> list[tuple[str, int, str]]:
+    """[(company, new_alert_level, text)].
+
+    Alert once when a company reaches 3 fails in a row, again at 12, and once when it
+    recovers. `alerted` in health.json remembers what was sent, so a failed send is
+    retried next run instead of being lost.
+    """
+    out = []
+    for r in results:
+        if r.skipped:
+            continue
+        company = r.target.company
+        alerted = int(state.health.get(company, {}).get("alerted") or 0)
+        if r.ok:
+            if alerted:
+                out.append((company, 0, messages.recovered_alert(company)))
+        elif r.fails >= 12 and alerted < 12:
+            out.append((company, 12, messages.fail_alert(company, r.fails, r.error)))
+        elif r.fails >= 3 and alerted < 3:
+            out.append((company, 3, messages.fail_alert(company, r.fails, r.error)))
+    return out
+
+
+def set_alert_level(state: State, company: str, level: int) -> None:
+    h = state.health.setdefault(company, {})
+    if level:
+        h["alerted"] = level
+    else:
+        h.pop("alerted", None)
+
+
+async def notify(tg: Telegram, results: list[Result], state: State, targets: list[Target],
+                 now: datetime, full_run: bool) -> int:
+    """Send new jobs, health alerts and the daily digest. Returns the number of jobs sent."""
+    new_jobs = [j for r in results for j in r.new]
+    sent_jobs = 0
+    async with make_client() as client:
+        if new_jobs:
+            ok = True
+            for text, buttons in messages.new_jobs_messages(new_jobs):
+                ok = await tg.send(client, text, buttons) and ok
+            if ok:
+                sent_jobs = len(new_jobs)
+                for r in results:
+                    if r.new:
+                        state.mark_seen(r.target.company, [j.job_id for j in r.new], now)
+                state.add_new_count(sent_jobs, now)
+            else:
+                print("new jobs were not delivered; they will be sent again next run")
+
+        alerts = health_alerts(results, state)
+        if alerts:
+            texts = messages.split_blocks("", [a[2] for a in alerts])
+            if all([await tg.send(client, t) for t in texts]):
+                for company, level, _ in alerts:
+                    set_alert_level(state, company, level)
+
+        if full_run and state.digest_due(now):
+            names = {t.company for t in targets}
+            ok_names = [c for c in names if state.health.get(c, {}).get("last_status") == "OK"]
+            failing = [c for c in names if state.health.get(c, {}).get("last_status") == "FAIL"]
+            text = messages.digest(now, ok_names, failing, state.new_today(now), state.new_last_7_days(now))
+            if await tg.send(client, text):
+                state.mark_digest_sent(now)
+    return sent_jobs
+
+
 async def run(args) -> int:
     now = now_utc()
+    tg = Telegram.from_env(dry_run=args.dry_run)
+    if not args.dry_run and not tg.configured:
+        print("error: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set (or use --dry-run)", file=sys.stderr)
+        return 2
     filters = Filters(load_filters())
     state = State()
-    all_targets = load_targets()
-    targets = select_targets([t for t in all_targets if not t.disabled], args.only)
+    enabled = [t for t in load_targets() if not t.disabled]
+    targets = select_targets(enabled, args.only)
 
     to_poll, results = [], []
     for t in targets:
@@ -158,17 +231,11 @@ async def run(args) -> int:
     results += await poll_all(to_poll)
     apply_results(results, state, filters, now)
 
-    new_jobs = [j for r in results for j in r.new]
-    for j in new_jobs:
-        print(f"NEW  {j.company} | {j.title} | {j.location} | {j.posted} | {j.url}")
-    for r in results:
-        if r.new:
-            state.mark_seen(r.target.company, [j.job_id for j in r.new], now)
-    state.add_new_count(len(new_jobs), now)
+    sent = await notify(tg, results, state, enabled, now, full_run=not args.only)
 
     print_table(results)
-    write_step_summary(results, len(new_jobs))
-    write_output("new_jobs", len(new_jobs))
+    write_step_summary(results, sent)
+    write_output("new_jobs", sent)
     if args.dry_run and not args.save_state:
         print("\n(dry run: state not saved)")
     else:
