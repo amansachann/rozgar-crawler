@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Print Telegram messages in the log instead of sending (state is not saved)"
+        description: "Print Telegram/email messages in the log instead of sending (state is not saved)"
         type: boolean
         default: false
       only:
@@ -42,6 +42,12 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          # email is optional: it is on when SMTP_USER and SMTP_PASSWORD are set
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
           # inputs go through env, never straight into the script
           DRY_RUN: ${{ inputs.dry_run }}
           JOBPILOT_ONLY: ${{ inputs.only }}

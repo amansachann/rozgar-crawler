@@ -10,10 +10,14 @@ import os
 
 import httpx
 
+from . import messages
+
 API = "https://api.telegram.org/bot{token}/sendMessage"
 
 
 class Telegram:
+    name = "telegram"
+
     def __init__(self, token: str | None, chat_id: str | None, dry_run: bool = False):
         self.token = token or ""
         self.chat_id = chat_id or ""
@@ -77,3 +81,18 @@ class Telegram:
                 return False
             await asyncio.sleep(2)
         return False
+
+    # ---- channel interface (same as Email) ----
+
+    async def send_jobs(self, client: httpx.AsyncClient, jobs) -> bool:
+        ok = True
+        for text, buttons in messages.new_jobs_messages(jobs):
+            ok = await self.send(client, text, buttons) and ok
+        return ok
+
+    async def send_alerts(self, client: httpx.AsyncClient, alert_texts: list[str]) -> bool:
+        results = [await self.send(client, t) for t in messages.split_blocks("", alert_texts)]
+        return all(results)
+
+    async def send_digest(self, client: httpx.AsyncClient, digest_text: str) -> bool:
+        return await self.send(client, digest_text)

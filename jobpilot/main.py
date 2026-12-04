@@ -19,6 +19,7 @@ from .filters import Filters
 from .http import FetchError, RateLimited, make_client
 from .models import Job
 from .notify import messages
+from .notify.email import Email
 from .notify.telegram import Telegram
 from .state import State, now_utc
 
@@ -175,17 +176,29 @@ def set_alert_level(state: State, company: str, level: int) -> None:
         h.pop("alerted", None)
 
 
-async def notify(tg: Telegram, results: list[Result], state: State, targets: list[Target],
+async def deliver(channels: list, what: str, send) -> bool:
+    """Send through every channel; delivered if at least one channel succeeded."""
+    ok = False
+    for ch in channels:
+        if await send(ch):
+            ok = True
+        else:
+            print(f"{ch.name}: {what} not delivered")
+    return ok
+
+
+async def notify(channels: list, results: list[Result], state: State, targets: list[Target],
                  now: datetime, full_run: bool) -> int:
-    """Send new jobs, health alerts and the daily digest. Returns the number of jobs sent."""
+    """Send new jobs, health alerts and the daily digest to every channel (Telegram, email).
+
+    Returns the number of jobs sent. Something counts as delivered when at least one
+    channel accepted it; if every channel fails it is retried next run.
+    """
     new_jobs = [j for r in results for j in r.new]
     sent_jobs = 0
     async with make_client() as client:
         if new_jobs:
-            ok = True
-            for text, buttons in messages.new_jobs_messages(new_jobs):
-                ok = await tg.send(client, text, buttons) and ok
-            if ok:
+            if await deliver(channels, "new jobs", lambda ch: ch.send_jobs(client, new_jobs)):
                 sent_jobs = len(new_jobs)
                 for r in results:
                     if r.new:
@@ -196,8 +209,8 @@ async def notify(tg: Telegram, results: list[Result], state: State, targets: lis
 
         alerts = health_alerts(results, state)
         if alerts:
-            texts = messages.split_blocks("", [a[2] for a in alerts])
-            if all([await tg.send(client, t) for t in texts]):
+            texts = [a[2] for a in alerts]
+            if await deliver(channels, "alerts", lambda ch: ch.send_alerts(client, texts)):
                 for company, level, _ in alerts:
                     set_alert_level(state, company, level)
 
@@ -206,7 +219,7 @@ async def notify(tg: Telegram, results: list[Result], state: State, targets: lis
             ok_names = [c for c in names if state.health.get(c, {}).get("last_status") == "OK"]
             failing = [c for c in names if state.health.get(c, {}).get("last_status") == "FAIL"]
             text = messages.digest(now, ok_names, failing, state.new_today(now), state.new_last_7_days(now))
-            if await tg.send(client, text):
+            if await deliver(channels, "digest", lambda ch: ch.send_digest(client, text)):
                 state.mark_digest_sent(now)
     return sent_jobs
 
@@ -214,9 +227,16 @@ async def notify(tg: Telegram, results: list[Result], state: State, targets: lis
 async def run(args) -> int:
     now = now_utc()
     tg = Telegram.from_env(dry_run=args.dry_run)
-    if not args.dry_run and not tg.configured:
-        print("error: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID must be set (or use --dry-run)", file=sys.stderr)
-        return 2
+    mail = Email.from_env(dry_run=args.dry_run)
+    if args.dry_run:
+        channels = [tg] + ([mail] if mail.configured else [])
+    else:
+        channels = [ch for ch in (tg, mail) if ch.configured]
+        if not channels:
+            print("error: set TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID and/or SMTP_USER + SMTP_PASSWORD "
+                  "(or use --dry-run)", file=sys.stderr)
+            return 2
+    print("notify via: " + ", ".join(ch.name for ch in channels))
     filters = Filters(load_filters())
     state = State()
     enabled = [t for t in load_targets() if not t.disabled]
@@ -231,7 +251,7 @@ async def run(args) -> int:
     results += await poll_all(to_poll)
     apply_results(results, state, filters, now)
 
-    sent = await notify(tg, results, state, enabled, now, full_run=not args.only)
+    sent = await notify(channels, results, state, enabled, now, full_run=not args.only)
 
     print_table(results)
     write_step_summary(results, sent)

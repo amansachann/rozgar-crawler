@@ -2,7 +2,7 @@
 
 Checks ~108 company career portals every 15 minutes on GitHub Actions, finds **new**
 SDE-2 / backend jobs in Pune, Hyderabad, Mumbai, Gurugram, Bengaluru or remote India,
-and sends them to your Telegram. It also tells you when a company's endpoint breaks.
+and sends them to your Telegram and (optionally) your email. It also tells you when a company's endpoint breaks.
 
 - `targets.yaml`: the companies (grouped by ATS)
 - `filters.yaml`: locations and title keywords
@@ -21,8 +21,21 @@ and sends them to your Telegram. It also tells you when a company's endpoint bre
    *New repository secret*:
    - `TELEGRAM_BOT_TOKEN` = the BotFather token
    - `TELEGRAM_CHAT_ID` = the number from step 2
-5. **Enable Actions:** open the *Actions* tab and click *I understand my workflows, go ahead and enable them*.
-6. **First run:** *Actions* → *JobPilot poll* → *Run workflow*.
+5. **Email too (optional, free).** With Gmail:
+   - Turn on 2-Step Verification for the Google account (needed for app passwords).
+   - Open <https://myaccount.google.com/apppasswords>, create an app password named
+     `JobPilot`, and copy the 16-character password. It only lets apps send/read mail;
+     you can revoke it there any time.
+   - Add secrets, same place as step 4:
+     - `SMTP_USER` = your Gmail address (mail is sent from it)
+     - `SMTP_PASSWORD` = the app password (not your normal Google password)
+     - `EMAIL_TO` = where to send (optional; defaults to `SMTP_USER`; comma-separate several)
+   - Another provider: also set `SMTP_HOST` and `SMTP_PORT` (465 = SSL, 587 = STARTTLS).
+
+   Telegram and email are independent: set up one or both. A job counts as delivered when
+   at least one of them accepted it.
+6. **Enable Actions:** open the *Actions* tab and click *I understand my workflows, go ahead and enable them*.
+7. **First run:** *Actions* → *JobPilot poll* → *Run workflow*.
    - Tick **dry_run** first if you want to see the messages in the log without sending anything.
    - The first real run stores every current matching job as a **baseline** and sends no job
      alerts (no flood). From then on you only get jobs posted after that run.
@@ -31,13 +44,18 @@ and sends them to your Telegram. It also tells you when a company's endpoint bre
 After that it runs by itself every 15 minutes. GitHub's scheduler is best effort: runs are
 sometimes 5–20 minutes late.
 
-## What you get on Telegram
+## What you get
+
+On Telegram:
 
 - `🚨 N nayi jobs`: one block per job (company, title, location, posted, link). Pune and
   Hyderabad first. With 5 or fewer jobs each one has an **Apply** button.
 - `❌ <Company> endpoint 3 baar se fail: <reason>`: sent at 3 failures in a row, again at 12.
 - `✅ <Company> wapas chal gaya`: when it works again.
 - A short daily digest after 21:00 IST: companies OK / failing, new jobs today and this week.
+
+By email: the same things, one mail per run. New jobs come as a table (company, title
+link, location, posted) with the subject `🚨 N nayi jobs: <companies>`.
 
 Nothing new and nothing broken means no message.
 
@@ -93,7 +111,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q
 ```
 
-`--dry-run` prints the Telegram messages and does not save state, so it is safe to run any time.
+`--dry-run` prints the Telegram messages (and the emails, if `SMTP_USER`/`SMTP_PASSWORD` are set) and does not save state, so it is safe to run any time.
 
 ## Notes
 
