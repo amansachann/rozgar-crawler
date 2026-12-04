@@ -1,0 +1,561 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 8,
+ "content": [
+  {
+   "id": "1000000000007945",
+   "name": "Associate Manager, Ethics Investigations",
+   "uuid": "cd987d6f-ceb4-4f6c-944d-cc48f9059e52",
+   "jobAdId": "6f57c7e2-e73b-4d7f-9461-1613999e12b1",
+   "defaultJobAd": true,
+   "refNumber": "REF1074D",
+   "company": {
+    "identifier": "PHONEPELIMITED",
+    "name": "PHONEPE LIMITED"
+   },
+   "releasedDate": "2026-12-04T11:43:28.806Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "country": "in",
+    "address": "Office - 2, Floor 4,5,6,7, Wing A, Block A, Salarpuria Softzone, Serivce Road, Green Glen Layout,  Bellandur, Bangalore South, Bangalore, Karnataka - 560103",
+    "postalCode": "560103",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bengaluru, Karnataka, India"
+   },
+   "industry": {
+    "id": "financial_services",
+    "label": "Financial Services"
+   },
+   "department": {},
+   "function": {
+    "id": "other",
+    "label": "Other"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "6a7d92cd2e46562183ed41eb",
+     "fieldLabel": "Department Name",
+     "valueId": "15328464",
+     "valueLabel": "Compliance"
+    },
+    {
+     "fieldId": "6a4b901006502ff21e0f612d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "PHONEPE LIMITED"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007945",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "1000000000007939",
+   "name": "Business Analyst (4 to 6 Years) - Merchant",
+   "uuid": "c1a42fbb-c319-470c-b244-2864d7ff7a5c",
+   "jobAdId": "7a62d24d-6a07-4aa4-9dd0-ea2103de666e",
+   "defaultJobAd": true,
+   "refNumber": "REF645S",
+   "company": {
+    "identifier": "PHONEPELIMITED",
+    "name": "PHONEPE LIMITED"
+   },
+   "releasedDate": "2026-12-04T11:40:51.968Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "country": "in",
+    "address": "Office - 2, Floor 4,5,6,7, Wing A, Block A, Salarpuria Softzone, Serivce Road, Green Glen Layout,  Bellandur, Bangalore South, Bangalore, Karnataka - 560103",
+    "postalCode": "560103",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bengaluru, Karnataka, India"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "entry_level",
+    "label": "Entry Level"
+   },
+   "customField": [
+    {
+     "fieldId": "6a7d92cd2e46562183ed41eb",
+     "fieldLabel": "Department Name",
+     "valueId": "15328474",
+     "valueLabel": "Analytics"
+    },
+    {
+     "fieldId": "6a4b901006502ff21e0f612d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "PHONEPE LIMITED"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    },
+    {
+     "fieldId": "6a91428cf05cac6e4f43f174",
+     "fieldLabel": "Candidate Type",
+     "valueId": "e534f55a-4595-4188-a556-65d69d4b8931",
+     "valueLabel": "External"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007939",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "1000000000007916",
+   "name": "Associate Manager - AML & Surveillance (Stockbroking)",
+   "uuid": "42c4a1a2-323b-4ac1-983b-9aba492fbbae",
+   "jobAdId": "9a79745e-9e83-4491-9d3d-bbe64658a6fc",
+   "defaultJobAd": true,
+   "refNumber": "REF1115G",
+   "company": {
+    "identifier": "PHONEPELIMITED",
+    "name": "PHONEPE LIMITED"
+   },
+   "releasedDate": "2026-12-04T11:40:46.660Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "country": "in",
+    "address": "Office - 2, Floor 4,5,6,7, Wing A, Block A, Salarpuria Softzone, Serivce Road, Green Glen Layout,  Bellandur, Bangalore South, Bangalore, Karnataka - 560103",
+    "postalCode": "560103",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bengaluru, Karnataka, India"
+   },
+   "industry": {
+    "id": "financial_services",
+    "label": "Financial Services"
+   },
+   "department": {},
+   "function": {
+    "id": "finance",
+    "label": "Finance"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "entry_level",
+    "label": "Entry Level"
+   },
+   "customField": [
+    {
+     "fieldId": "6a7d92cd2e46562183ed41eb",
+     "fieldLabel": "Department Name",
+     "valueId": "15328462",
+     "valueLabel": "Trust & Safety"
+    },
+    {
+     "fieldId": "6a4b901006502ff21e0f612d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "PHONEPE LIMITED"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007916",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "1000000000007828",
+   "name": "Events Manager",
+   "uuid": "4cc38f24-306a-43bc-99a9-30636f5137f7",
+   "jobAdId": "b05e848a-82f0-45f9-b2a5-c665a97f0022",
+   "defaultJobAd": true,
+   "refNumber": "REF1068J",
+   "company": {
+    "identifier": "PHONEPELIMITED",
+    "name": "PHONEPE LIMITED"
+   },
+   "releasedDate": "2026-12-04T10:34:16.624Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "country": "in",
+    "address": "Office - 2, Floor 4,5,6,7, Wing A, Block A, Salarpuria Softzone, Serivce Road, Green Glen Layout,  Bellandur, Bangalore South, Bangalore, Karnataka - 560103",
+    "postalCode": "560103",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bengaluru, Karnataka, India"
+   },
+   "industry": {
+    "id": "financial_services",
+    "label": "Financial Services"
+   },
+   "department": {},
+   "function": {
+    "id": "public_relations",
+    "label": "Public Relations"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "6a7d92cd2e46562183ed41eb",
+     "fieldLabel": "Department Name",
+     "valueId": "15328463",
+     "valueLabel": "PR & Communications"
+    },
+    {
+     "fieldId": "6a4b901006502ff21e0f612d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "PHONEPE LIMITED"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007828",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "1000000000007822",
+   "name": "Product Solution Engineer, BFSI",
+   "uuid": "8ccb7346-73c4-4fd8-bb19-1319909fb810",
+   "jobAdId": "2ccefb6c-c4cb-4852-9010-435c8a979dd9",
+   "defaultJobAd": true,
+   "refNumber": "REF1116S",
+   "company": {
+    "identifier": "PHONEPELIMITED",
+    "name": "PHONEPE LIMITED"
+   },
+   "releasedDate": "2026-12-04T05:40:59.029Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "country": "in",
+    "address": "Office - 2, Floor 4,5,6,7, Wing A, Block A, Salarpuria Softzone, Serivce Road, Green Glen Layout,  Bellandur, Bangalore South, Bangalore, Karnataka - 560103",
+    "postalCode": "560103",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bengaluru, Karnataka, India"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "6a7d92cd2e46562183ed41eb",
+     "fieldLabel": "Department Name",
+     "valueId": "15328470",
+     "valueLabel": "Engineering"
+    },
+    {
+     "fieldId": "6a4b901006502ff21e0f612d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "PHONEPE LIMITED"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    },
+    {
+     "fieldId": "6a91428cf05cac6e4f43f174",
+     "fieldLabel": "Candidate Type",
+     "valueId": "e534f55a-4595-4188-a556-65d69d4b8931",
+     "valueLabel": "External"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007822",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "1000000000007750",
+   "name": "Software Engineer - iOS ",
+   "uuid": "d4c5345b-65cf-4782-879b-192605b47e79",
+   "jobAdId": "b2c0213e-8f02-41f0-8087-b9bbd0d75433",
+   "defaultJobAd": true,
+   "refNumber": "REF1128B",
+   "company": {
+    "identifier": "PHONEPELIMITED",
+    "name": "PHONEPE LIMITED"
+   },
+   "releasedDate": "2026-12-03T17:33:42.782Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "country": "in",
+    "address": "Office - 2, Floor 4,5,6,7, Wing A, Block A, Salarpuria Softzone, Serivce Road, Green Glen Layout,  Bellandur, Bangalore South, Bangalore, Karnataka - 560103",
+    "postalCode": "560103",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bengaluru, Karnataka, India"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "entry_level",
+    "label": "Entry Level"
+   },
+   "customField": [
+    {
+     "fieldId": "6a7d92cd2e46562183ed41eb",
+     "fieldLabel": "Department Name",
+     "valueId": "15328470",
+     "valueLabel": "Engineering"
+    },
+    {
+     "fieldId": "6a4b901006502ff21e0f612d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "PHONEPE LIMITED"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    },
+    {
+     "fieldId": "6a91428cf05cac6e4f43f174",
+     "fieldLabel": "Candidate Type",
+     "valueId": "e534f55a-4595-4188-a556-65d69d4b8931",
+     "valueLabel": "External"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007750",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "1000000000007727",
+   "name": "Media Planning Manager - Content & Creator Partnership",
+   "uuid": "eb090623-76d3-4a5c-881d-39e6ac248687",
+   "jobAdId": "ba82358c-1391-41ab-a209-b10fc31b521e",
+   "defaultJobAd": true,
+   "refNumber": "REF940I",
+   "company": {
+    "identifier": "PHONEPELIMITED",
+    "name": "PHONEPE LIMITED"
+   },
+   "releasedDate": "2026-12-03T12:09:59.018Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "country": "in",
+    "address": "Office - 2, Floor 4,5,6,7, Wing A, Block A, Salarpuria Softzone, Serivce Road, Green Glen Layout,  Bellandur, Bangalore South, Bangalore, Karnataka - 560103",
+    "postalCode": "560103",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bengaluru, Karnataka, India"
+   },
+   "industry": {
+    "id": "financial_services",
+    "label": "Financial Services"
+   },
+   "department": {},
+   "function": {
+    "id": "marketing",
+    "label": "Marketing"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "6a7d92cd2e46562183ed41eb",
+     "fieldLabel": "Department Name",
+     "valueId": "33134625",
+     "valueLabel": "Marketing"
+    },
+    {
+     "fieldId": "6a4b901006502ff21e0f612d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "PHONEPE LIMITED"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007727",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "1000000000007682",
+   "name": "Creative Design Specialist",
+   "uuid": "c70f61b9-c75c-4ba4-b778-6feb8b955842",
+   "jobAdId": "922b4829-e621-4ef7-9253-488cb251d851",
+   "defaultJobAd": true,
+   "refNumber": "REF161N",
+   "company": {
+    "identifier": "PHONEPELIMITED",
+    "name": "PHONEPE LIMITED"
+   },
+   "releasedDate": "2026-12-03T10:55:04.537Z",
+   "location": {
+    "city": "Bengaluru",
+    "region": "Karnataka",
+    "country": "in",
+    "address": "Office - 2, Floor 4,5,6,7, Wing A, Block A, Salarpuria Softzone, Serivce Road, Green Glen Layout,  Bellandur, Bangalore South, Bangalore, Karnataka - 560103",
+    "postalCode": "560103",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Bengaluru, Karnataka, India"
+   },
+   "industry": {
+    "id": "it_and_services",
+    "label": "Information Technology And Services"
+   },
+   "department": {},
+   "function": {
+    "id": "writing_editing",
+    "label": "Writing/Editing"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "6a7d92cd2e46562183ed41eb",
+     "fieldLabel": "Department Name",
+     "valueId": "33134625",
+     "valueLabel": "Marketing"
+    },
+    {
+     "fieldId": "6a4b901006502ff21e0f612d",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "PHONEPE LIMITED"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/PHONEPELIMITED/postings/1000000000007682",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

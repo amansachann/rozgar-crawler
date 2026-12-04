@@ -1,0 +1,139 @@
+[
+ {
+  "portalJobPost": {
+   "portalId": 3473754,
+   "portalUrl": "https://careers-australia-atlassian.icims.com/jobs/25481/account-executive%2c-mid-market/job",
+   "id": 25481,
+   "updatedDate": "2026-11-23 03:02 PM"
+  },
+  "id": 25481,
+  "portalId": 3473754,
+  "title": "Account Executive, Mid Market",
+  "type": "Full-Time",
+  "locations": [
+   "Bengaluru - India -   Bengaluru,  560071 India",
+   "Remote - Remote"
+  ],
+  "category": "Sales",
+  "applyUrl": "https://careers-australia-atlassian.icims.com/jobs/25481/account-executive%2c-mid-market/job?mode=apply"
+ },
+ {
+  "portalJobPost": {
+   "portalId": 242,
+   "portalUrl": "https://careers-apac-atlassian.icims.com/jobs/30936/head-of-partner-%26-alliances---india/job",
+   "id": 30936,
+   "updatedDate": "2026-12-04 02:28 AM"
+  },
+  "id": 30936,
+  "portalId": 242,
+  "title": "Head of Partner & Alliances - India",
+  "locations": [
+   "Bengaluru - India -   Bengaluru,  560071 India",
+   "Remote - Remote"
+  ],
+  "category": "Sales",
+  "applyUrl": "https://careers-apac-atlassian.icims.com/jobs/30936/head-of-partner-%26-alliances---india/job?mode=apply"
+ },
+ {
+  "portalJobPost": {
+   "portalId": 242,
+   "portalUrl": "https://careers-apac-atlassian.icims.com/jobs/29517/manager%2c-account-management---india/job",
+   "id": 29517,
+   "updatedDate": "2026-11-26 03:38 AM"
+  },
+  "id": 29517,
+  "portalId": 242,
+  "title": "Manager, Account Management - India",
+  "locations": [
+   "Bengaluru - India -   Bengaluru,  560071 India"
+  ],
+  "category": "Sales",
+  "applyUrl": "https://careers-apac-atlassian.icims.com/jobs/29517/manager%2c-account-management---india/job?mode=apply"
+ },
+ {
+  "portalJobPost": {
+   "portalId": 242,
+   "portalUrl": "https://careers-apac-atlassian.icims.com/jobs/27391/principal-data-platform-engineer/job",
+   "id": 27391,
+   "updatedDate": "2026-11-24 10:28 AM"
+  },
+  "id": 27391,
+  "portalId": 242,
+  "title": "Principal Data Platform Engineer",
+  "locations": [
+   "Remote - India - Remote",
+   "Remote - Remote",
+   "Bengaluru - India -   Bengaluru,  560071 India"
+  ],
+  "category": "Engineering",
+  "applyUrl": "https://careers-apac-atlassian.icims.com/jobs/27391/principal-data-platform-engineer/job?mode=apply"
+ },
+ {
+  "portalJobPost": {
+   "portalId": 242,
+   "portalUrl": "https://careers-apac-atlassian.icims.com/jobs/27181/principal-forward-deployed-engineer/job",
+   "id": 27181,
+   "updatedDate": "2026-12-02 08:31 AM"
+  },
+  "id": 27181,
+  "portalId": 242,
+  "title": "Principal Forward Deployed Engineer",
+  "locations": [
+   "Bengaluru - India -   Bengaluru,  560071 India",
+   "Remote - Remote"
+  ],
+  "category": "Engineering",
+  "applyUrl": "https://careers-apac-atlassian.icims.com/jobs/27181/principal-forward-deployed-engineer/job?mode=apply"
+ },
+ {
+  "portalJobPost": {
+   "portalId": 17,
+   "portalUrl": "https://globalcareers-atlassian.icims.com/jobs/30177/principal-forward-deployed-product-manager/job",
+   "id": 30177,
+   "updatedDate": "2026-11-26 04:12 AM"
+  },
+  "id": 30177,
+  "portalId": 17,
+  "title": "Principal Forward Deployed Product Manager",
+  "locations": [
+   "Remote - India - Remote",
+   "Remote - Remote"
+  ],
+  "category": "Engineering",
+  "applyUrl": "https://globalcareers-atlassian.icims.com/jobs/30177/principal-forward-deployed-product-manager/job?mode=apply"
+ },
+ {
+  "portalJobPost": {
+   "portalId": 242,
+   "portalUrl": "https://careers-apac-atlassian.icims.com/jobs/30738/account-associate%2c-trello-%28renewals%29/job",
+   "id": 30738,
+   "updatedDate": "2026-12-04 01:44 AM"
+  },
+  "id": 30738,
+  "portalId": 242,
+  "title": "Account Associate, Trello (Renewals)",
+  "locations": [
+   "Manila - Philippines -   Manila,  1634 Philippines",
+   "Remote - Remote"
+  ],
+  "category": "Sales",
+  "applyUrl": "https://careers-apac-atlassian.icims.com/jobs/30738/account-associate%2c-trello-%28renewals%29/job?mode=apply"
+ },
+ {
+  "portalJobPost": {
+   "portalId": 3473754,
+   "portalUrl": "https://careers-australia-atlassian.icims.com/jobs/28236/design-lead/job",
+   "id": 28236,
+   "updatedDate": "2026-12-01 01:59 AM"
+  },
+  "id": 28236,
+  "portalId": 3473754,
+  "title": "Design Lead",
+  "locations": [
+   "Sydney - Australia -   Sydney,  2000 Australia",
+   "Remote - Remote"
+  ],
+  "category": "Marketing",
+  "applyUrl": "https://careers-australia-atlassian.icims.com/jobs/28236/design-lead/job?mode=apply"
+ }
+]

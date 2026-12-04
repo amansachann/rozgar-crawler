@@ -1,0 +1,28 @@
+{
+ "status": 200,
+ "data": {
+  "count": 2,
+  "positions": [
+   {
+    "id": 1970393556750001,
+    "displayJobId": "200012345",
+    "name": "Software Engineer II",
+    "locations": [
+     "Hyderabad, Telangana, India"
+    ],
+    "postedTs": 1764806400,
+    "positionUrl": "/careers/job/1970393556750001"
+   },
+   {
+    "id": 1970393556750002,
+    "displayJobId": "200012346",
+    "name": "Principal Software Engineer",
+    "locations": [
+     "Bangalore, Karnataka, India"
+    ],
+    "postedTs": 1764806400,
+    "positionUrl": "/careers/job/1970393556750002"
+   }
+  ]
+ }
+}

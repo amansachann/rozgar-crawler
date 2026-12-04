@@ -1,0 +1,89 @@
+{
+ "items": [
+  {
+   "TotalJobsCount": 93,
+   "requisitionList": [
+    {
+     "Id": "210812503",
+     "Title": "Software Engineer II - Python",
+     "PostedDate": "2026-12-04",
+     "PrimaryLocation": "Mumbai, Maharashtra, India",
+     "PrimaryLocationCountry": "IN"
+    },
+    {
+     "Id": "210813917",
+     "Title": "Software Engineer II - Python Backend",
+     "PostedDate": "2026-12-04",
+     "PrimaryLocation": "Mumbai, Maharashtra, India",
+     "PrimaryLocationCountry": "IN"
+    },
+    {
+     "Id": "210811525",
+     "Title": "Lead Software Engineer- Java Full stack",
+     "PostedDate": "2026-12-04",
+     "PrimaryLocation": "Mumbai, Maharashtra, India",
+     "PrimaryLocationCountry": "IN"
+    },
+    {
+     "Id": "210804688",
+     "Title": "Lead Software Engineer Java , React , AWS",
+     "PostedDate": "2026-12-04",
+     "PrimaryLocation": "Mumbai, Maharashtra, India",
+     "PrimaryLocationCountry": "IN"
+    },
+    {
+     "Id": "210810487",
+     "Title": "Software Engineer III - Java, React, Cloud",
+     "PostedDate": "2026-12-04",
+     "PrimaryLocation": "Hyderabad, Telangana, India",
+     "PrimaryLocationCountry": "IN"
+    },
+    {
+     "Id": "210812841",
+     "Title": "Software Engineer III-Databricks, AI/ML, PySpark, Pythonn",
+     "PostedDate": "2026-12-04",
+     "PrimaryLocation": "Hyderabad, Telangana, India",
+     "PrimaryLocationCountry": "IN"
+    },
+    {
+     "Id": "210802523",
+     "Title": "Software Engineer II - Java - Springboot, React, RDBMS, Kubernetes",
+     "PostedDate": "2026-12-04",
+     "PrimaryLocation": "Mumbai, Maharashtra, India",
+     "PrimaryLocationCountry": "IN"
+    },
+    {
+     "Id": "210799154",
+     "Title": "Lead Software Engineer - Java Fullstack (Angular/React JS)",
+     "PostedDate": "2026-12-04",
+     "PrimaryLocation": "Bengaluru, Karnataka, India",
+     "PrimaryLocationCountry": "IN"
+    }
+   ]
+  }
+ ],
+ "count": 1,
+ "hasMore": false,
+ "limit": 200,
+ "offset": 0,
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://jpmc.fa.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions",
+   "name": "recruitingCEJobRequisitions",
+   "kind": "collection"
+  },
+  {
+   "rel": "action",
+   "href": "https://jpmc.fa.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionsLocationCoordinates",
+   "name": "getRequisitionsLocationCoordinates",
+   "kind": "other"
+  },
+  {
+   "rel": "action",
+   "href": "https://jpmc.fa.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionDetailsForMap",
+   "name": "getRequisitionDetailsForMap",
+   "kind": "other"
+  }
+ ]
+}

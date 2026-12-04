@@ -1,0 +1,193 @@
+{
+ "jobs": [
+  {
+   "id": "5a03150b-3557-4a55-8ab5-d56a60b6d221",
+   "title": "Engineering Manager",
+   "department": "Engineering",
+   "team": "Engineering",
+   "employmentType": "FullTime",
+   "location": "Bengaluru",
+   "secondaryLocations": [],
+   "publishedAt": "2023-01-12T11:21:58.420+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "postalCode": "560103",
+     "addressRegion": "Karnataka",
+     "streetAddress": "9th Floor, South Tower, Vaishnavi Tech Park, Sarjapur Main Road, Bellandur",
+     "addressCountry": "India",
+     "addressLocality": "Bengaluru"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/headout/5a03150b-3557-4a55-8ab5-d56a60b6d221",
+   "applyUrl": "https://jobs.ashbyhq.com/headout/5a03150b-3557-4a55-8ab5-d56a60b6d221/application"
+  },
+  {
+   "id": "59b619a8-07ae-4382-9027-4719a3fa024b",
+   "title": "Account Executive, USA",
+   "department": "Business",
+   "team": "Market Management",
+   "employmentType": "FullTime",
+   "location": "New York",
+   "secondaryLocations": [],
+   "publishedAt": "2023-06-30T16:22:31.021+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "postalCode": "10002",
+     "addressRegion": "NY",
+     "streetAddress": "135, Bowery Road 8th floor",
+     "addressCountry": "United States of America",
+     "addressLocality": "New York"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/headout/59b619a8-07ae-4382-9027-4719a3fa024b",
+   "applyUrl": "https://jobs.ashbyhq.com/headout/59b619a8-07ae-4382-9027-4719a3fa024b/application"
+  },
+  {
+   "id": "fe967389-2ccd-4ac2-a66b-b4158a67175e",
+   "title": "Senior Associate, Finance Operations",
+   "department": "Finance & Legal",
+   "team": "Finance Operations",
+   "employmentType": "FullTime",
+   "location": "Bengaluru",
+   "secondaryLocations": [],
+   "publishedAt": "2026-12-03T12:05:09.197+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "postalCode": "560103",
+     "addressRegion": "Karnataka",
+     "streetAddress": "9th Floor, South Tower, Vaishnavi Tech Park, Sarjapur Main Road, Bellandur",
+     "addressCountry": "India",
+     "addressLocality": "Bengaluru"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/headout/fe967389-2ccd-4ac2-a66b-b4158a67175e",
+   "applyUrl": "https://jobs.ashbyhq.com/headout/fe967389-2ccd-4ac2-a66b-b4158a67175e/application"
+  },
+  {
+   "id": "0afbfb03-fe42-4849-9483-f7185aca3ba3",
+   "title": "Manager, Strategic Partnerships",
+   "department": "Business",
+   "team": "Partnerships",
+   "employmentType": "FullTime",
+   "location": "London",
+   "secondaryLocations": [],
+   "publishedAt": "2026-11-17T18:33:11.036+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "England",
+     "addressCountry": "United Kingdom",
+     "addressLocality": "London"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/headout/0afbfb03-fe42-4849-9483-f7185aca3ba3",
+   "applyUrl": "https://jobs.ashbyhq.com/headout/0afbfb03-fe42-4849-9483-f7185aca3ba3/application"
+  },
+  {
+   "id": "f445d172-27b1-420c-b4a9-d0517bca0f8b",
+   "title": "Staff Engineer, Backend",
+   "department": "Engineering",
+   "team": "Consumer",
+   "employmentType": "FullTime",
+   "location": "Bengaluru",
+   "secondaryLocations": [],
+   "publishedAt": "2025-11-26T06:53:58.039+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "postalCode": "560103",
+     "addressRegion": "Karnataka",
+     "streetAddress": "9th Floor, South Tower, Vaishnavi Tech Park, Sarjapur Main Road, Bellandur",
+     "addressCountry": "India",
+     "addressLocality": "Bengaluru"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/headout/f445d172-27b1-420c-b4a9-d0517bca0f8b",
+   "applyUrl": "https://jobs.ashbyhq.com/headout/f445d172-27b1-420c-b4a9-d0517bca0f8b/application"
+  },
+  {
+   "id": "12182874-e512-405c-8851-13931a5b4c69",
+   "title": "Product Analyst",
+   "department": "Data",
+   "team": "Analytics",
+   "employmentType": "FullTime",
+   "location": "Bengaluru",
+   "secondaryLocations": [],
+   "publishedAt": "2026-12-04T10:15:07.144+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "postalCode": "560103",
+     "addressRegion": "Karnataka",
+     "streetAddress": "9th Floor, South Tower, Vaishnavi Tech Park, Sarjapur Main Road, Bellandur",
+     "addressCountry": "India",
+     "addressLocality": "Bengaluru"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/headout/12182874-e512-405c-8851-13931a5b4c69",
+   "applyUrl": "https://jobs.ashbyhq.com/headout/12182874-e512-405c-8851-13931a5b4c69/application"
+  },
+  {
+   "id": "81997b1c-e832-4dd4-88e4-6bc0e92881c1",
+   "title": "Business Development Manager, China",
+   "department": "Business",
+   "team": "Business",
+   "employmentType": "FullTime",
+   "location": "Shanghai",
+   "secondaryLocations": [],
+   "publishedAt": "2026-03-03T04:59:54.640+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Remote",
+   "address": {
+    "postalAddress": {
+     "addressRegion": "Shanghai",
+     "addressCountry": "China",
+     "addressLocality": "Shanghai"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/headout/81997b1c-e832-4dd4-88e4-6bc0e92881c1",
+   "applyUrl": "https://jobs.ashbyhq.com/headout/81997b1c-e832-4dd4-88e4-6bc0e92881c1/application"
+  },
+  {
+   "id": "f3a69469-04f2-46bd-9bc0-1464cc0a065c",
+   "title": "Strategic Account Executive, Dex",
+   "department": "Business",
+   "team": "Business",
+   "employmentType": "FullTime",
+   "location": "New York",
+   "secondaryLocations": [],
+   "publishedAt": "2026-07-30T08:15:05.398+00:00",
+   "isListed": true,
+   "isRemote": true,
+   "workplaceType": "Hybrid",
+   "address": {
+    "postalAddress": {
+     "postalCode": "10002",
+     "addressRegion": "NY",
+     "streetAddress": "135, Bowery Road 8th floor",
+     "addressCountry": "United States of America",
+     "addressLocality": "New York"
+    }
+   },
+   "jobUrl": "https://jobs.ashbyhq.com/headout/f3a69469-04f2-46bd-9bc0-1464cc0a065c",
+   "applyUrl": "https://jobs.ashbyhq.com/headout/f3a69469-04f2-46bd-9bc0-1464cc0a065c/application"
+  }
+ ],
+ "apiVersion": "1"
+}

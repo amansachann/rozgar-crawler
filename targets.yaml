@@ -1,0 +1,146 @@
+# JobPilot targets (106 active companies)
+# Source: JobPilot Tracker sheet, 2026-12-04.
+# Each block is one ATS type, so one adapter covers the whole block.
+
+# Workday: POST https://{host}/wday/cxs/{tenant}/{site}/jobs
+# tenant = first part of host (e.g. "mastercard" from mastercard.wd1.myworkdayjobs.com)
+workday:
+  - {company: Mastercard, host: mastercard.wd1.myworkdayjobs.com, site: CorporateCareers}
+  - {company: Walmart Global Tech, host: walmart.wd504.myworkdayjobs.com, site: WalmartExternal}
+  - {company: Autodesk, host: autodesk.wd1.myworkdayjobs.com, site: Ext}
+  - {company: Capital One, host: capitalone.wd12.myworkdayjobs.com, site: Capital_One}
+  - {company: Citi, host: citi.wd5.myworkdayjobs.com, site: "2"}
+  - {company: Barclays, host: barclays.wd3.myworkdayjobs.com, site: External_Career_Site_Barclays}
+  - {company: Cisco, host: cisco.wd5.myworkdayjobs.com, site: Cisco_Careers}
+  - {company: Bank of America, host: ghr.wd1.myworkdayjobs.com, site: lateral-ba_continuum}
+  - {company: Cencora, host: myhrabc.wd5.myworkdayjobs.com, site: Global}
+  - {company: Deutsche Bank, host: db.wd3.myworkdayjobs.com, site: DBWebsite}
+  - {company: Salesforce, host: salesforce.wd12.myworkdayjobs.com, site: External_Career_Site}
+  - {company: Adobe, host: adobe.wd5.myworkdayjobs.com, site: external_experienced}
+  - {company: Target, host: target.wd5.myworkdayjobs.com, site: targetcareers}
+  - {company: Fidelity Investments, host: fmr.wd1.myworkdayjobs.com, site: FidelityCareers}
+  - {company: PayPal, host: paypal.wd1.myworkdayjobs.com, site: jobs}
+  - {company: Visa, host: visa.wd5.myworkdayjobs.com, site: Visa}
+  - {company: Wells Fargo, host: wf.wd1.myworkdayjobs.com, site: WellsFargoJobs}
+  - {company: NVIDIA, host: nvidia.wd5.myworkdayjobs.com, site: NVIDIAExternalCareerSite}
+  - {company: Intel, host: intel.wd1.myworkdayjobs.com, site: External}
+  - {company: Qualcomm, host: qualcomm.wd12.myworkdayjobs.com, site: External}
+  - {company: Motorola Solutions, host: motorolasolutions.wd5.myworkdayjobs.com, site: Careers}
+  - {company: Nationwide, host: nationwide.wd1.myworkdayjobs.com, site: Nationwide_Career_India}
+  - {company: The Hartford, host: thehartford.wd5.myworkdayjobs.com, site: Careers_External}
+  - {company: Global Payments (TSYS), host: tsys.wd1.myworkdayjobs.com, site: TSYS}
+  - {company: Teladoc Health, host: teladoc.wd503.myworkdayjobs.com, site: teladochealth_is_hiring}
+  - {company: Zebra Technologies, host: zebra.wd501.myworkdayjobs.com, site: Zebra_careers}
+  - {company: Rockwell Automation, host: rockwellautomation.wd1.myworkdayjobs.com, site: external_rockwell_automation}
+  - {company: Broadridge, host: broadridge.wd5.myworkdayjobs.com, site: Careers}
+  - {company: First Citizens Bank, host: svb.wd5.myworkdayjobs.com, site: firstcitizensindia}
+  - {company: Omnissa, host: omnissa.wd501.myworkdayjobs.com, site: Omnissa_External_Career_Site}
+  - {company: ModMed, host: modmed.wd501.myworkdayjobs.com, site: ModMed12}
+  - {company: Telstra, host: telstra.wd3.myworkdayjobs.com, site: tls-careers}
+  - {company: Guidewire, host: guidewire.wd5.myworkdayjobs.com, site: external}
+  - {company: Lloyds Technology Centre, host: lbg.wd3.myworkdayjobs.com, site: lloyds_technology_centre}
+  - {company: RELX, host: relx.wd3.myworkdayjobs.com, site: relx}
+  - {company: FactSet, host: factset.wd108.myworkdayjobs.com, site: FactSetCareers}
+  - {company: Carelon (Elevance Health), host: elevancehealth.wd1.myworkdayjobs.com, site: carelonglobal_in}
+  - {company: Workday, host: workday.wd5.myworkdayjobs.com, site: Workday}
+  - {company: Light & Wonder, host: lnw.wd5.myworkdayjobs.com, site: LightWonderExternalCareers}
+  - {company: Q2, host: q2ebanking.wd5.myworkdayjobs.com, site: Q2}
+  - {company: Comscore, host: comscore.wd5.myworkdayjobs.com, site: external}
+  - {company: Momentive Software, host: communitybrands.wd1.myworkdayjobs.com, site: Momentive_External_Careers}
+  - {company: Experity, host: experity.wd108.myworkdayjobs.com, site: Experity_Careers}
+  - {company: Itron, host: itron.wd5.myworkdayjobs.com, site: Itron}
+  - {company: AVEVA, host: aveva.wd3.myworkdayjobs.com, site: AVEVA_careers}
+  - {company: ReliaQuest, host: reliaquest.wd5.myworkdayjobs.com, site: ReliaQuest_Careers}
+
+# Greenhouse: GET https://boards-api.greenhouse.io/v1/boards/{token}/jobs
+greenhouse:
+  - {company: DoorDash India, token: doordashindia}
+  - {company: Databricks, token: databricks}
+  - {company: Stripe, token: stripe}
+  - {company: Okta, token: okta}
+  - {company: Roku, token: roku}
+  - {company: Deliveroo, token: deliveroo}
+  - {company: Toast, token: toast}
+  - {company: Samsara, token: samsara}
+  - {company: Harness, token: harnessinc}
+  - {company: Addepar, token: addepar1}
+  - {company: OneTrust, token: onetrust}
+  - {company: DigitalOcean, token: digitalocean98}
+  - {company: Tide, token: tide}
+  - {company: Airbnb, token: airbnb}
+  - {company: Razorpay, token: razorpaysoftwareprivatelimited}
+  - {company: Rubrik, token: rubrik}
+  - {company: Kaseya, token: kaseya}
+  - {company: NICE, token: nice}
+  - {company: Legion, token: legion}
+  - {company: 6sense, token: 6sense}
+  - {company: DeepIntent, token: deepintent}
+
+# Lever: GET https://api.lever.co/v0/postings/{slug}?mode=json
+lever:
+  - {company: CRED, slug: cred}
+  - {company: Coupa, slug: coupa}
+  - {company: Veeva Systems, slug: veeva}
+  - {company: Saviynt, slug: saviynt}
+  - {company: Hevo Data, slug: hevodata}
+  - {company: Acceldata, slug: acceldata}
+  - {company: Warner Music Group, slug: wmg}
+  - {company: Entrata, slug: entrata}
+  - {company: Onit, slug: onit}
+  - {company: JumpCloud, slug: jumpcloud}
+  - {company: Outreach, slug: outreach}
+
+# Ashby: GET https://api.ashbyhq.com/posting-api/job-board/{org}
+ashby:
+  - {company: Headout, org: headout}
+  - {company: Parspec, org: parspec}
+  - {company: LG Ad Solutions, org: lgads}
+  - {company: Interview Kickstart, org: interview-kickstart}
+  - {company: Level AI, org: Level-AI}
+
+# SmartRecruiters: GET https://api.smartrecruiters.com/v1/companies/{id}/postings?limit=100 (paginate with offset)
+smartrecruiters:
+  - {company: PhonePe, id: PHONEPELIMITED}
+  - {company: LinkedIn, id: LinkedIn3}
+  - {company: QAD, id: QADInc}
+  - {company: Experian, id: Experian}
+  - {company: Western Digital, id: WesternDigital}
+
+# Company-specific JSON APIs (one small adapter each). All four were tested and returned live jobs.
+custom_json:
+  - company: Amazon
+    url: "https://www.amazon.jobs/en/search.json?base_query=software%20development%20engineer&normalized_country_code%5B%5D=IND&result_limit=100&sort=recent"
+    notes: "jobs[]: id_icims, title, normalized_location, posted_date; link = https://www.amazon.jobs + job_path"
+  - company: JPMorgan Chase
+    url: "https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=CX_1001,keyword=%22software%20engineer%22,locationId=300000000289360,limit=100,sortBy=POSTING_DATES_DESC"
+    notes: "items[0].requisitionList[]: Id, Title, PrimaryLocation, PostedDate; link = https://jpmc.fa.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1001/job/{Id}. locationId 300000000289360 = India"
+  - company: Atlassian
+    url: "https://www.atlassian.com/endpoint/careers/listings"
+    notes: "~1.3 MB, all countries; filter India; link = https://www.atlassian.com/company/careers/details/{id}"
+  - company: Microsoft
+    url: "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=software%20engineer&location=India&start=0&sort_by=timestamp"
+    notes: "Behind bot protection; may be blocked from GitHub runners. Report via health, do not crash."
+
+# HTML career sites (no public API found yet). First try to find the JSON/XHR call
+# the page makes and write an API adapter; fall back to Playwright only if needed.
+html:
+  - {company: Apple, url: "https://jobs.apple.com/en-in/search?location=india-INDC&sort=newest&team=software-engineering-SFTWR"}
+  - {company: Google, url: "https://www.google.com/about/careers/applications/jobs/results?location=India&q=software%20engineer&sort_by=date"}
+  - {company: Nutanix, url: "https://careers.nutanix.com/en/jobs/?location=India"}
+  - {company: ServiceNow, url: "https://careers.servicenow.com/jobs/"}
+  - {company: Optum (UnitedHealth Group), url: "https://careers.unitedhealthgroup.com/India-Software-Engineering-Jobs"}
+  - {company: MetLife, url: "https://www.metlifecareers.com/en_US/ml/SearchJobs/"}
+  - {company: Siemens, url: "https://jobs.siemens.com/en_US/externaljobs"}
+  - {company: Standard Chartered, url: "https://jobs.standardchartered.com/"}
+  - {company: Urban Company, url: "https://careers.urbancompany.com/jobs"}
+  - {company: Uber, url: "https://jobs.uber.com/en/locations/bengaluru/"}
+  - {company: Intuit, url: "https://jobs.intuit.com/employment/bengaluru-software-engineering-jobs/27595/68357/1269750-1267701-1277331-1277333/4"}
+  - {company: Lowe's India, url: "https://talent.lowes.com/in/en/search-results"}
+  - {company: Morgan Stanley, url: "https://www.morganstanley.com/careers/career-opportunities-search"}
+  - {company: Disney, url: "https://www.disneycareers.com/en/location/bengaluru-jobs/391/1269750-1267701-1277333/4"}
+
+# Not polled yet: JS apps whose API still has to be found.
+todo:
+  - {company: Goldman Sachs, url: "https://higher.gs.com/"}
+  - {company: D.E. Shaw, url: "https://www.deshawindia.com/careers"}
+  - {company: DBS, url: "https://www.dbs.com/careers"}

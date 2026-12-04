@@ -1,0 +1,107 @@
+# JobPilot filters. Edit freely; no code changes needed.
+# All matching is case-insensitive. "-" and "_" in titles are treated as spaces.
+
+# A job's location must match at least ONE of the rules below.
+locations:
+  # 1) location text contains any of these
+  any_of:
+    - pune
+    - hyderabad
+    - mumbai
+    - gurugram
+    - gurgaon
+    - bengaluru
+    - bangalore
+  # 2) location text contains ALL words of one line ("India" remote)
+  all_words:
+    - [remote, india]
+    - [anywhere, india]
+    - [work from home, india]
+  # 3) the whole location text is exactly one of these (country-only listings)
+  exact:
+    - india
+    - in
+    - remote india
+    - india remote
+
+# Title must contain at least one of these (matched at a word start, so
+# "software engineer" also matches "Software Engineering", "sde" matches "SDE2").
+include_titles:
+  - software engineer
+  - software development engineer
+  - software dev engineer
+  - software developer
+  - developer
+  - sde
+  - swe
+  - backend
+  - back end
+  - full stack
+  - fullstack
+  - java
+  - platform engineer
+  - member of technical staff
+  - mts
+
+# Title must NOT contain any of these as whole words.
+# "vp" does not match "AVP" (whole-word match).
+exclude_titles:
+  - intern
+  - interns
+  - internship
+  - apprentice
+  - apprenticeship
+  - graduate
+  - campus
+  - principal
+  - staff
+  - distinguished
+  - director
+  - manager
+  - head
+  - architect
+  - vp
+  - android
+  - ios
+  - qa
+  - test
+  - testing
+  - sdet
+  - data scientist
+
+# These phrases are removed from the title before the exclude check, so
+# "Member of Technical Staff 3" is not dropped by "staff".
+exclude_exceptions:
+  - member of technical staff
+
+# Frontend-only roles: dropped when the title has one of `words` but none of `unless`.
+frontend_only:
+  words: [frontend, front end, ui engineer, ui developer, react developer, angular developer]
+  unless: [backend, back end, full stack, fullstack, java]
+
+# Workday sometimes shows only "3 Locations" and we can see just the first one.
+# Such a job is kept when that first location looks Indian (any of these words),
+# because one of the other locations may be a city you want.
+multi_location_india_hints:
+  - india
+  - chennai
+  - noida
+  - delhi
+  - kolkata
+  - ahmedabad
+  - kochi
+  - coimbatore
+  - thiruvananthapuram
+  - trivandrum
+  - jaipur
+  - chandigarh
+  - indore
+  - tamil nadu
+  - karnataka
+  - telangana
+  - maharashtra
+  - haryana
+  - uttar pradesh
+  - kerala
+  - gujarat
+  - west bengal
