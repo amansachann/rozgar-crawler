@@ -1,0 +1,50 @@
+{
+ "items": [
+  {
+   "requisitionList": [
+    {
+     "Id": "305658",
+     "Title": "Manager, Payroll",
+     "PostedDate": "2026-12-04",
+     "PrimaryLocation": "Bengaluru, Karnataka, India"
+    },
+    {
+     "Id": "305113",
+     "Title": "EMEA/APAC Payroll Specialist",
+     "PostedDate": "2026-12-03",
+     "PrimaryLocation": "Bengaluru, Karnataka, India"
+    },
+    {
+     "Id": "305752",
+     "Title": "Sr. Payroll Accountant",
+     "PostedDate": "2026-12-03",
+     "PrimaryLocation": "Hyderabad, Telangana, India"
+    }
+   ]
+  }
+ ],
+ "count": 1,
+ "hasMore": false,
+ "limit": 200,
+ "offset": 0,
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://iaziqy.fa.ocs.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions",
+   "name": "recruitingCEJobRequisitions",
+   "kind": "collection"
+  },
+  {
+   "rel": "action",
+   "href": "https://iaziqy.fa.ocs.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionsLocationCoordinates",
+   "name": "getRequisitionsLocationCoordinates",
+   "kind": "other"
+  },
+  {
+   "rel": "action",
+   "href": "https://iaziqy.fa.ocs.oraclecloud.com:443/hcmRestApi/resources/11.13.18.05/recruitingCEJobRequisitions/action/getRequisitionDetailsForMap",
+   "name": "getRequisitionDetailsForMap",
+   "kind": "other"
+  }
+ ]
+}

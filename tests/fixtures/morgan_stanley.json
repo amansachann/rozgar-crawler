@@ -1,0 +1,37 @@
+{
+ "data": {
+  "count": 3,
+  "positions": [
+   {
+    "id": 549801125104,
+    "displayJobId": "PT-JR046191",
+    "name": "Reasonable Accomodation / Leave of Absence_Director_HR Solutions (Night Shift)",
+    "locations": [
+     "Bengaluru, Karnataka, India"
+    ],
+    "postedTs": 1796342400,
+    "positionUrl": "/careers/job/549801125104"
+   },
+   {
+    "id": 549801629410,
+    "displayJobId": "PT-JR047244",
+    "name": "LCD Operations, Director, LCD Business Management",
+    "locations": [
+     "Mumbai, Maharashtra, India"
+    ],
+    "postedTs": 1796342400,
+    "positionUrl": "/careers/job/549801629410"
+   },
+   {
+    "id": 549801699831,
+    "displayJobId": "PT-JR047363",
+    "name": "Shared Services Associate. Client Segments. Associate, Wealth Management",
+    "locations": [
+     "Mumbai, Maharashtra, India"
+    ],
+    "postedTs": 1796342400,
+    "positionUrl": "/careers/job/549801699831"
+   }
+  ]
+ }
+}

@@ -1,4 +1,4 @@
-# JobPilot targets (106 active companies)
+# JobPilot targets (109 companies: 108 polled, 1 disabled)
 # Source: JobPilot Tracker sheet, 2026-12-04.
 # Each block is one ATS type, so one adapter covers the whole block.
 
@@ -121,26 +121,72 @@ custom_json:
     url: "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=software%20engineer&location=India&start=0&sort_by=timestamp"
     notes: "Behind bot protection; may be blocked from GitHub runners. Report via health, do not crash."
 
-# HTML career sites (no public API found yet). First try to find the JSON/XHR call
-# the page makes and write an API adapter; fall back to Playwright only if needed.
+# HTML career sites. `url` is the page you look at; when the bot reads a different
+# endpoint (the JSON/XHR call or server-rendered list behind that page), it is in `api`.
+# None of these needs Playwright.
 html:
-  - {company: Apple, url: "https://jobs.apple.com/en-in/search?location=india-INDC&sort=newest&team=software-engineering-SFTWR"}
-  - {company: Google, url: "https://www.google.com/about/careers/applications/jobs/results?location=India&q=software%20engineer&sort_by=date"}
-  - {company: Nutanix, url: "https://careers.nutanix.com/en/jobs/?location=India"}
-  - {company: ServiceNow, url: "https://careers.servicenow.com/jobs/"}
-  - {company: Optum (UnitedHealth Group), url: "https://careers.unitedhealthgroup.com/India-Software-Engineering-Jobs"}
-  - {company: MetLife, url: "https://www.metlifecareers.com/en_US/ml/SearchJobs/"}
-  - {company: Siemens, url: "https://jobs.siemens.com/en_US/externaljobs"}
-  - {company: Standard Chartered, url: "https://jobs.standardchartered.com/"}
-  - {company: Urban Company, url: "https://careers.urbancompany.com/jobs"}
-  - {company: Uber, url: "https://jobs.uber.com/en/locations/bengaluru/"}
-  - {company: Intuit, url: "https://jobs.intuit.com/employment/bengaluru-software-engineering-jobs/27595/68357/1269750-1267701-1277331-1277333/4"}
-  - {company: Lowe's India, url: "https://talent.lowes.com/in/en/search-results"}
-  - {company: Morgan Stanley, url: "https://www.morganstanley.com/careers/career-opportunities-search"}
-  - {company: Disney, url: "https://www.disneycareers.com/en/location/bengaluru-jobs/391/1269750-1267701-1277333/4"}
+  - company: Apple
+    url: "https://jobs.apple.com/en-in/search?location=india-INDC&sort=newest&team=software-engineering-SFTWR"
+    # Reads the results JSON embedded in this page (2 pages, newest first). Apple ignores the
+    # team= filter in this URL, so all India teams come back and the title filter decides.
+  - company: Google
+    url: "https://www.google.com/about/careers/applications/jobs/results?location=India&q=software%20engineer&sort_by=date"
+    # Reads the results JSON embedded in this page (20 newest).
+  - company: Nutanix
+    url: "https://careers.nutanix.com/en/jobs/?location=India"
+    api: "https://careers.nutanix.com/en/jobs/?country=India"   # location=India shows "no results"; country=India works
+  - company: ServiceNow
+    url: "https://careers.servicenow.com/jobs/"
+    api: "https://careers.servicenow.com/jobs/?country=India"
+  - company: Optum (UnitedHealth Group)
+    url: "https://careers.unitedhealthgroup.com/India-Software-Engineering-Jobs"
+    pages: 4      # not sorted by date, so read every page (~54 jobs, 15 per page)
+  - company: MetLife
+    url: "https://www.metlifecareers.com/en_US/ml/SearchJobs/"
+    api: "https://www.metlifecareers.com/en_US/ml/SearchJobs/?jobSort=postedDate&jobSortDirection=DESC"
+    pages: 3      # 6 jobs per page, newest first worldwide; location filter keeps India
+  - company: Siemens
+    url: "https://jobs.siemens.com/en_US/externaljobs"
+    api: "https://jobs.siemens.com/en_US/externaljobs/SearchJobs/India?folderSort=postingDate&folderSortDirection=DESC"
+    pages: 3      # 6 jobs per page, newest first
+  - company: Standard Chartered
+    url: "https://jobs.standardchartered.com/"
+    disabled: true
+    reason: "Jobs load through a CSRF-token-protected SuccessFactors search call; no public feed or server-rendered list. Needs Playwright or your OK to call that API."
+  - company: Urban Company
+    url: "https://careers.urbancompany.com/jobs"
+    api: "https://www.urbanclap.com/api/v2/platform-gateway/getAllJobs"   # POST, returns all openings
+  - company: Uber
+    url: "https://jobs.uber.com/en/locations/bengaluru/"
+    # Uber's jobs now live on Oracle Recruiting Cloud (site UberCareers)
+    api: "https://iaziqy.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=UberCareers,location=India,limit=100,sortBy=POSTING_DATES_DESC"
+  - company: Intuit
+    url: "https://jobs.intuit.com/employment/bengaluru-software-engineering-jobs/27595/68357/1269750-1267701-1277331-1277333/4"
+  - company: Lowe's India
+    url: "https://talent.lowes.com/in/en/search-results"
+    # Applications go to Lowe's Workday; the Workday adapter reads it directly.
+    workday_host: lowes.wd5.myworkdayjobs.com
+    workday_site: LWS_External_CS
+    queries: ["Bengaluru"]
+  - company: Morgan Stanley
+    url: "https://www.morganstanley.com/careers/career-opportunities-search"
+    # The search on that page is an Eightfold board; 2 pages of the newest India roles
+    api: "https://morganstanley.eightfold.ai/api/pcsx/search?domain=morganstanley.com&query=&location=India&start=0&sort_by=timestamp"
+  - company: Disney
+    url: "https://www.disneycareers.com/en/location/bengaluru-jobs/391/1269750-1267701-1277333/4"
+  # Moved here from `todo` (APIs found, 2026-12-04):
+  - company: Goldman Sachs
+    url: "https://higher.gs.com/"
+    api: "https://api-higher.gs.com/gateway/api/v1/graphql"   # POST GraphQL roleSearch, India, newest first
+  - company: D.E. Shaw
+    url: "https://www.deshawindia.com/careers"
+    # All open roles are embedded in this page (__NEXT_DATA__)
+  - company: DBS
+    url: "https://www.dbs.com/careers"
+    # Applications go to DBS's Workday; the Workday adapter reads it directly.
+    workday_host: dbs.wd3.myworkdayjobs.com
+    workday_site: DBS_Careers
+    queries: ["Hyderabad", "developer India"]
 
-# Not polled yet: JS apps whose API still has to be found.
-todo:
-  - {company: Goldman Sachs, url: "https://higher.gs.com/"}
-  - {company: D.E. Shaw, url: "https://www.deshawindia.com/careers"}
-  - {company: DBS, url: "https://www.dbs.com/careers"}
+# Not polled yet: JS apps whose API still has to be found. (All three moved to `html`.)
+todo: []

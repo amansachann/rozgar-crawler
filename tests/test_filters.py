@@ -16,6 +16,7 @@ KEEP = [
     "Platform Engineer",
     "Lead Software Engineer- Java Full stack",
     "Senior Member of Technical Staff",
+    "Assistant Vice President, Avaloq Developer",
 ]
 DROP = [
     "Principal Software Engineer",
@@ -39,6 +40,7 @@ DROP = [
     "Graduate Software Engineer",
     "Head of Platform",
     "Distinguished Engineer",
+    "Lead Java Developer - Vice President - Software Engineering",
 ]
 
 

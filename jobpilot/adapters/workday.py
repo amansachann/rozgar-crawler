@@ -36,12 +36,13 @@ def _job_from_posting(company: str, host: str, site: str, p: dict) -> Job | None
 
 
 async def fetch(client, target) -> list[Job]:
-    host = target.params["host"]
-    site = str(target.params["site"])
+    host = target.params.get("host") or target.params["workday_host"]
+    site = str(target.params.get("site") or target.params["workday_site"])
+    queries = target.params.get("queries") or QUERIES
     tenant = host.split(".")[0]
     url = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
     jobs: dict[str, Job] = {}
-    for query in QUERIES:
+    for query in queries:
         total = None
         offset = 0
         while offset < MAX_RESULTS:

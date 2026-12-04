@@ -2,7 +2,6 @@ import json
 from datetime import datetime, timedelta, timezone
 
 import httpx
-import pytest
 import respx
 
 from jobpilot.config import Target

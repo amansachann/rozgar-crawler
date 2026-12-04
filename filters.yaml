@@ -44,7 +44,8 @@ include_titles:
   - mts
 
 # Title must NOT contain any of these as whole words.
-# "vp" does not match "AVP" (whole-word match).
+# "vp" does not match "AVP" (whole-word match). "Vice President" is dropped too, but
+# "Assistant Vice President" is kept (see exclude_exceptions), like AVP.
 exclude_titles:
   - intern
   - interns
@@ -61,6 +62,7 @@ exclude_titles:
   - head
   - architect
   - vp
+  - vice president
   - android
   - ios
   - qa
@@ -73,6 +75,7 @@ exclude_titles:
 # "Member of Technical Staff 3" is not dropped by "staff".
 exclude_exceptions:
   - member of technical staff
+  - assistant vice president
 
 # Frontend-only roles: dropped when the title has one of `words` but none of `unless`.
 frontend_only:

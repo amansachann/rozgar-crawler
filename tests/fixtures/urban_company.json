@@ -1,0 +1,42 @@
+{
+ "jobs": [
+  {
+   "job_id": "04cf9207-5dc0-4561-8b37-08379ffdfaf0",
+   "job_code": "UCL-96749",
+   "parent_department": "Business",
+   "location": [
+    "Bengaluru, Karnataka, India"
+   ],
+   "location_city": [
+    "Bengaluru"
+   ],
+   "job_title": "Category Manager"
+  },
+  {
+   "job_id": "2280cf62-a4d6-47d5-bd30-3a7419ffafba",
+   "job_code": "UCL-9250",
+   "parent_department": "People Success",
+   "location": [
+    "Gurgaon, Haryana, India"
+   ],
+   "location_city": [
+    "Gurgaon"
+   ],
+   "job_title": "Manager - Talent Acquisition"
+  },
+  {
+   "job_id": "6d411ece-6cd6-43b2-82d0-5bd2ad3ed7c9",
+   "job_code": "UCL-91112",
+   "parent_department": "Business",
+   "location": [
+    "Bangalore, Karnataka, India",
+    null
+   ],
+   "location_city": [
+    "Bangalore",
+    ""
+   ],
+   "job_title": "Category Manager - Copy"
+  }
+ ]
+}

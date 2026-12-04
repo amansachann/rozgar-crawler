@@ -1,0 +1,57 @@
+{
+ "data": {
+  "roleSearch": {
+   "totalCount": 144,
+   "items": [
+    {
+     "roleId": "188834_GS_MID_CAREER",
+     "corporateTitle": "Associate",
+     "jobTitle": "Global Banking & Markets Operations - Liquidity Trade Management - Associate- Hyderabad",
+     "locations": [
+      {
+       "primary": true,
+       "state": "Telangana",
+       "country": "India",
+       "city": "Hyderabad"
+      }
+     ],
+     "externalSource": {
+      "sourceId": "188834"
+     }
+    },
+    {
+     "roleId": "188575_GS_MID_CAREER",
+     "corporateTitle": "Associate",
+     "jobTitle": "Global Market& Banking Operations -Security Lending Ops -Associate -Hyderabad",
+     "locations": [
+      {
+       "primary": true,
+       "state": "Telangana",
+       "country": "India",
+       "city": "Hyderabad"
+      }
+     ],
+     "externalSource": {
+      "sourceId": "188575"
+     }
+    },
+    {
+     "roleId": "182484_GS_MID_CAREER",
+     "corporateTitle": "Vice President",
+     "jobTitle": "Compliance-Control Room-Vice President- Bengaluru",
+     "locations": [
+      {
+       "primary": true,
+       "state": "Karnataka",
+       "country": "India",
+       "city": "Bengaluru"
+      }
+     ],
+     "externalSource": {
+      "sourceId": "182484"
+     }
+    }
+   ]
+  }
+ }
+}
