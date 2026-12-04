@@ -61,6 +61,22 @@ async def test_workday_paginates_to_60():
 
 
 @respx.mock
+async def test_workday_missing_location_uses_path_and_fallback_query():
+    url = "https://nw.wd1.myworkdayjobs.com/wday/cxs/nw/S/jobs"
+    posting = {"title": "Specialist, Software Engineer - India",
+               "externalPath": "/job/Telangana---Hyderabad-Building-No-14/Specialist--Software-Engineer_101545-1"}
+    route = respx.post(url).mock(side_effect=[
+        httpx.Response(200, json={"total": 0, "jobPostings": []}),
+        httpx.Response(200, json={"total": 0, "jobPostings": []}),
+        httpx.Response(200, json={"total": 1, "jobPostings": [posting]}),
+    ])
+    jobs = await run(workday.fetch, target("NW", "workday", host="nw.wd1.myworkdayjobs.com", site="S"))
+    assert route.call_count == 3
+    assert json.loads(route.calls[2].request.content)["searchText"] == "India"
+    assert jobs[0].location == "Telangana Hyderabad Building No 14" and jobs[0].job_id == "101545-1"
+
+
+@respx.mock
 async def test_workday_bad_shape_is_fetch_error():
     respx.post("https://x.wd1.myworkdayjobs.com/wday/cxs/x/S/jobs").mock(return_value=httpx.Response(200, json={"errorCode": "x"}))
     with pytest.raises(FetchError):

@@ -62,7 +62,7 @@ def test_frontend_with_backend_is_kept(filters):
 @pytest.mark.parametrize("loc", [
     "Pune, India", "Hyderabad, Telangana, IND", "Bengaluru, Karnataka", "Bangalore",
     "Gurgaon, Haryana", "Gurugram", "Mumbai, Maharashtra, India", "Remote - India",
-    "India (Remote)", "India", "Navi Mumbai",
+    "India (Remote)", "India", "Navi Mumbai", "India GCC-Puppalaguda Village",
 ])
 def test_locations_kept(filters, loc):
     assert filters.location_ok(loc), loc

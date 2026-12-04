@@ -12,6 +12,7 @@ locations:
     - gurgaon
     - bengaluru
     - bangalore
+    - puppalaguda      # Hyderabad campus name used by The Hartford
   # 2) location text contains ALL words of one line ("India" remote)
   all_words:
     - [remote, india]
