@@ -26,6 +26,10 @@ async def _uber(client, target):
                               "https://iaziqy.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/UberCareers/job/{id}")
 
 
+async def _qualcomm(client, target):
+    return await eightfold.fetch(client, target.company, target.params["url"], pages=2)
+
+
 async def _morgan_stanley(client, target):
     return await eightfold.fetch(client, target.company, target.params["api"], pages=2)
 
@@ -37,6 +41,7 @@ BY_COMPANY: dict[str, Fetcher] = {
     "JPMorgan Chase": jpmc.fetch,
     "Atlassian": atlassian.fetch,
     "Microsoft": microsoft.fetch,
+    "Qualcomm": _qualcomm,
     # html (see targets.yaml `api:` for the endpoint each one really calls)
     "Apple": apple.fetch,
     "Google": google.fetch,

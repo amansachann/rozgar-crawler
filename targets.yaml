@@ -24,7 +24,6 @@ workday:
   - {company: Wells Fargo, host: wf.wd1.myworkdayjobs.com, site: WellsFargoJobs}
   - {company: NVIDIA, host: nvidia.wd5.myworkdayjobs.com, site: NVIDIAExternalCareerSite}
   - {company: Intel, host: intel.wd1.myworkdayjobs.com, site: External}
-  - {company: Qualcomm, host: qualcomm.wd12.myworkdayjobs.com, site: External}
   - {company: Motorola Solutions, host: motorolasolutions.wd5.myworkdayjobs.com, site: Careers}
   - {company: Nationwide, host: nationwide.wd1.myworkdayjobs.com, site: Nationwide_Career_India}
   - {company: The Hartford, host: thehartford.wd5.myworkdayjobs.com, site: Careers_External}
@@ -120,6 +119,11 @@ custom_json:
   - company: Microsoft
     url: "https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=software%20engineer&location=India&start=0&sort_by=timestamp"
     notes: "Behind bot protection; may be blocked from GitHub runners. Report via health, do not crash."
+  - company: Qualcomm
+    # Moved from workday on 2026-12-04: qualcomm.wd12.myworkdayjobs.com/External was empty;
+    # careers.qualcomm.com is now an Eightfold board. Reads 2 pages (20 newest India roles).
+    url: "https://careers.qualcomm.com/api/pcsx/search?domain=qualcomm.com&query=&location=India&start=0&sort_by=timestamp"
+    notes: "data.positions[]: id, name, locations, postedTs, positionUrl; link = https://careers.qualcomm.com/careers/job/{id}"
 
 # HTML career sites. `url` is the page you look at; when the bot reads a different
 # endpoint (the JSON/XHR call or server-rendered list behind that page), it is in `api`.

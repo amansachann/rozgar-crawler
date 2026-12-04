@@ -147,6 +147,19 @@ async def test_morgan_stanley_two_pages():
 
 
 @respx.mock
+async def test_qualcomm_eightfold():
+    t = targets_by_name()["Qualcomm"]
+    assert t.kind == "custom_json"
+    data = fixture("morgan_stanley.json")
+    route = respx.get(url__startswith="https://careers.qualcomm.com/api/pcsx/search").mock(
+        return_value=httpx.Response(200, json=data))
+    jobs = await run(t)
+    assert route.call_count == 1          # fewer than 10 results: no second page
+    assert "location=India" in str(route.calls[0].request.url)
+    assert jobs[0].url.startswith("https://careers.qualcomm.com/careers/job/")
+
+
+@respx.mock
 async def test_dbs_uses_workday_with_custom_queries():
     t = targets_by_name()["DBS"]
     route = respx.post("https://dbs.wd3.myworkdayjobs.com/wday/cxs/dbs/DBS_Careers/jobs").mock(
