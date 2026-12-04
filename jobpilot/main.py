@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import os
 import sys
 from dataclasses import dataclass, field
@@ -16,7 +17,7 @@ from datetime import datetime
 from .adapters import get_adapter
 from .config import Target, load_filters, load_targets
 from .filters import Filters
-from .http import FetchError, RateLimited, make_client
+from .http import FetchError, RateLimited, make_client, paced_domain
 from .models import Job
 from .notify import messages
 from .notify.email import Email
@@ -24,6 +25,9 @@ from .notify.telegram import Telegram
 from .state import State, now_utc
 
 MAX_IN_FLIGHT = 15
+# Companies on a shared rate-limited domain (Workday) polled at the same time. They wait
+# for a slot before their COMPANY_TIMEOUT starts, and don't hold a MAX_IN_FLIGHT slot meanwhile.
+PACED_IN_FLIGHT = 2
 COMPANY_TIMEOUT = 120  # seconds, all requests of one company together
 
 
@@ -42,13 +46,26 @@ class Result:
     prev_fails: int = 0        # fails_in_a_row before this run (successes only)
 
 
-async def poll_one(client, sem: asyncio.Semaphore, target: Target) -> Result:
+def target_domain(target: Target) -> str | None:
+    """The shared rate-limited domain this company is read from, if any."""
+    for value in target.params.values():
+        if isinstance(value, str):
+            host = value.split("://")[-1].split("/")[0]
+            if (d := paced_domain(host)):
+                return d
+    return None
+
+
+async def poll_one(client, sem: asyncio.Semaphore, target: Target,
+                   domain_sems: dict[str, asyncio.Semaphore] | None = None) -> Result:
     res = Result(target=target)
     adapter = get_adapter(target)
     if adapter is None:
         res.error = "no adapter for this company"
         return res
-    async with sem:
+    domain = target_domain(target)
+    domain_sem = (domain_sems or {}).get(domain) if domain else None
+    async with domain_sem or contextlib.nullcontext(), sem:
         try:
             res.jobs = await asyncio.wait_for(adapter(client, target), timeout=COMPANY_TIMEOUT)
             res.ok = True
@@ -65,8 +82,12 @@ async def poll_one(client, sem: asyncio.Semaphore, target: Target) -> Result:
 
 async def poll_all(targets: list[Target]) -> list[Result]:
     sem = asyncio.Semaphore(MAX_IN_FLIGHT)
+    domain_sems: dict[str, asyncio.Semaphore] = {}
+    for t in targets:
+        if (d := target_domain(t)) and d not in domain_sems:
+            domain_sems[d] = asyncio.Semaphore(PACED_IN_FLIGHT)
     async with make_client() as client:
-        return list(await asyncio.gather(*(poll_one(client, sem, t) for t in targets)))
+        return list(await asyncio.gather(*(poll_one(client, sem, t, domain_sems) for t in targets)))
 
 
 def select_targets(targets: list[Target], only: str | None) -> list[Target]:

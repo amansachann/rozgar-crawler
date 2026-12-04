@@ -116,7 +116,11 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 ## Notes
 
 - Requests per company per run: 1–2 (Workday: 2 searches, up to 3 pages each; a few
-  HTML sites read 2–4 small pages). A company that answers HTTP 429 is skipped for an hour.
+  HTML sites read 2–4 small pages). A company that answers HTTP 429 gets one retry after the
+  wait it asks for (up to 20s); a second 429 skips it for an hour.
+- **Workday** rate-limits all its `*.myworkdayjobs.com` sites together, and GitHub's runner
+  IPs are shared, so Workday is polled at most 2 companies at a time and 1 request per second
+  across the whole run. A full run takes about 2–3 minutes because of this.
 - **Microsoft** sits behind bot protection and sometimes answers 429 / a block page; that
   shows up as a health alert, never a crash.
 - **Standard Chartered** is disabled: its job search needs a session token (see `reason` in `targets.yaml`).
