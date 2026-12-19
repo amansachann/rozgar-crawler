@@ -73,9 +73,9 @@ def test_rotation_and_429_breaker():
     st = State(pathlib.Path(tempfile.mkdtemp()))
     for i in range(10):
         st.health[f"W{i}"] = {"last_try": f"2026-12-20T00:00:{i:02d}Z"}
-    now_list, later = main.pick_for_run(ts + [other], st)
-    assert len(now_list) == main.PACED_PER_RUN + 1 and other in now_list
-    assert [t.company for t in later] == ["W5", "W6", "W7", "W8", "W9"]      # tried most recently
+    order = [t.company for t in main.order_for_run(ts + [other], st)]
+    assert len(order) == len(ts) + 1 and order[-10:] == [f"W{i}" for i in range(10)]   # tried last, go last
+    assert main.data_center(ts[0]).endswith("myworkdayjobs.com") and main.data_center(other) is None
 
     calls = []
     async def limited(client, target):
@@ -86,14 +86,14 @@ def test_rotation_and_429_breaker():
         res = asyncio.run(main.poll_all(ts))
     finally:
         main.get_adapter = orig
-    assert len(calls) <= main.MAX_429_PER_DOMAIN + main.PACED_IN_FLIGHT
+    assert len(calls) <= main.MAX_429_PER_DC + main.PACED_IN_FLIGHT
     assert sum(bool(r.skipped) for r in res) >= 15
 
     r = main.Result(target=ts[0], error="HTTP 429", rate_limited=True, fails=3)
     now = now_utc()
     assert main.health_alerts([r], st, now) == []
     from jobpilot.state import iso
-    st.health["W0"]["last_ok"] = iso(now - timedelta(days=2))
+    st.health["W0"]["last_ok"] = iso(now - timedelta(days=4))
     assert len(main.health_alerts([r], st, now)) == 1
 
 

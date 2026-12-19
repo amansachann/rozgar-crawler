@@ -28,11 +28,10 @@ MAX_IN_FLIGHT = 15
 # Companies on a shared rate-limited domain (Workday) polled at the same time. They wait
 # for a slot before their COMPANY_TIMEOUT starts, and don't hold a MAX_IN_FLIGHT slot meanwhile.
 PACED_IN_FLIGHT = 2
-# Workday answers HTTP 429 to everyone once one runner IP has asked too much. So a full run
-# polls only this many companies of a shared domain, the ones not tried for longest, and
-# stops asking that domain after a few 429s. The rest wait for the next run.
-PACED_PER_RUN = 15
-MAX_429_PER_DOMAIN = 3
+# Workday limits each data centre (wd1, wd3, wd5...) separately, and how much it allows depends on
+# the runner's IP: some runs get nearly every company, others almost none. So a run stops asking a
+# data centre after a few 429s, and the companies not tried for longest go first.
+MAX_429_PER_DC = 3
 COMPANY_TIMEOUT = 120  # seconds, all requests of one company together
 
 
@@ -61,17 +60,19 @@ def target_domain(target: Target) -> str | None:
     return None
 
 
-def pick_for_run(targets: list[Target], state: State) -> tuple[list[Target], list[Target]]:
-    """(poll now, wait for a later run): rotates the companies of each shared domain."""
-    by_domain: dict[str, list[Target]] = {}
-    for t in targets:
-        if (d := target_domain(t)):
-            by_domain.setdefault(d, []).append(t)
-    later: set[str] = set()
-    for group in by_domain.values():
-        group.sort(key=lambda t: state.health.get(t.company, {}).get("last_try") or "")
-        later |= {t.company for t in group[PACED_PER_RUN:]}
-    return [t for t in targets if t.company not in later], [t for t in targets if t.company in later]
+def data_center(target: Target) -> str | None:
+    """Where the rate limit is counted: "wd5.myworkdayjobs.com" for "x.wd5.myworkdayjobs.com"."""
+    for value in target.params.values():
+        if isinstance(value, str):
+            host = value.split("://")[-1].split("/")[0]
+            if paced_domain(host):
+                return host.split(".", 1)[-1] if host.count(".") > 2 else host
+    return None
+
+
+def order_for_run(targets: list[Target], state: State) -> list[Target]:
+    """Companies not tried for longest first, so the ones a 429 cut off lead the next run."""
+    return sorted(targets, key=lambda t: state.health.get(t.company, {}).get("last_try") or "")
 
 
 async def poll_one(client, sem: asyncio.Semaphore, target: Target,
@@ -84,18 +85,19 @@ async def poll_one(client, sem: asyncio.Semaphore, target: Target,
         return res
     domain = target_domain(target)
     domain_sem = (domain_sems or {}).get(domain) if domain else None
+    dc = data_center(target)
     hits = hits_429 if hits_429 is not None else {}
     async with domain_sem or contextlib.nullcontext(), sem:
-        if domain and hits.get(domain, 0) >= MAX_429_PER_DOMAIN:
-            res.skipped = f"{domain} is rate limiting; next run"
+        if dc and hits.get(dc, 0) >= MAX_429_PER_DC:
+            res.skipped = f"{dc} is rate limiting; next run"
             return res
         try:
             res.jobs = await asyncio.wait_for(adapter(client, target), timeout=COMPANY_TIMEOUT)
             res.ok = True
         except RateLimited as exc:
             res.error, res.rate_limited = str(exc), True
-            if domain:
-                hits[domain] = hits.get(domain, 0) + 1
+            if dc:
+                hits[dc] = hits.get(dc, 0) + 1
         except FetchError as exc:
             res.error = str(exc)
         except asyncio.TimeoutError:
@@ -204,9 +206,9 @@ def write_output(name: str, value) -> None:
 
 
 def _stale(state: State, company: str, now: datetime) -> bool:
-    """True when the last good poll is more than a day old. Never polled OK yet: not stale."""
+    """True when the last good poll is more than 3 days old. Never polled OK yet: not stale."""
     last = parse_iso(state.health.get(company, {}).get("last_ok"))
-    return last is not None and now - last > timedelta(days=1)
+    return last is not None and now - last > timedelta(days=3)
 
 
 def health_alerts(results: list[Result], state: State, now: datetime | None = None) -> list[tuple[str, int, str]]:
@@ -315,9 +317,7 @@ async def run(args) -> int:
             results.append(Result(target=t, skipped="429 cooldown (1h)"))
         else:
             to_poll.append(t)
-    if not args.only:
-        to_poll, later = pick_for_run(to_poll, state)
-        results += [Result(target=t, skipped="waiting its turn (shared rate limit)") for t in later]
+    to_poll = order_for_run(to_poll, state)
     results += await poll_all(to_poll)
     apply_results(results, state, filters, now)
 

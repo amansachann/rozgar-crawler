@@ -41,8 +41,8 @@ and sends them to your Telegram and (optionally) your email. It also tells you w
      alerts (no flood). From then on you only get jobs posted after that run.
    - Each run shows a table (company, status, jobs returned, matching, new) in its *Summary*.
 
-After that it runs by itself every 15 minutes. GitHub's scheduler is best effort: runs are
-sometimes 5–20 minutes late.
+After that it runs by itself every 15 minutes on paper. GitHub's scheduler is best effort and
+skips many runs: in December 2026 it really ran about every 3–6 hours.
 
 ## What you get
 
@@ -118,11 +118,11 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 - Requests per company per run: 1–2 (Workday: 2 searches, up to 3 pages each; a few
   HTML sites read 2–4 small pages). A company that answers HTTP 429 gets one retry after the
   wait it asks for (up to 20s); a second 429 skips it for an hour.
-- **Workday** rate-limits all its `*.myworkdayjobs.com` sites together, and GitHub's runner
-  IPs are shared, so Workday is polled at most 2 companies at a time and 1 request per second
-  across the whole run. A full run takes about 2–3 minutes because of this. Each run polls only
-  15 Workday companies, the ones not tried for longest, and stops after three 429s, so each one
-  comes up about once an hour. A 429 alone sends a fail alert only after a day without a good poll.
+- **Workday** limits each data centre (wd1, wd3, wd5...) by IP, and GitHub's runner IPs are
+  shared, so Workday is polled at most 2 companies at a time and 1 request per second. Some runs
+  get nearly all ~50 Workday companies, others only a few. After three 429s a run stops asking
+  that data centre, and the companies that missed out go first next time. A 429 alone sends a
+  fail alert only after 3 days without a good poll.
 - **Microsoft** sits behind bot protection and sometimes answers 429 / a block page; that
   shows up as a health alert, never a crash.
 - 11 companies are listed but **disabled** (Standard Chartered, Meta, Flipkart, ...): no usable feed yet; see `reason` in `targets.yaml`.
