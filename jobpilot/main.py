@@ -12,7 +12,7 @@ import contextlib
 import os
 import sys
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from .adapters import get_adapter
 from .config import Target, load_filters, load_targets
@@ -22,12 +22,17 @@ from .models import Job
 from .notify import messages
 from .notify.email import Email
 from .notify.telegram import Telegram
-from .state import State, now_utc
+from .state import State, iso, now_utc, parse_iso
 
 MAX_IN_FLIGHT = 15
 # Companies on a shared rate-limited domain (Workday) polled at the same time. They wait
 # for a slot before their COMPANY_TIMEOUT starts, and don't hold a MAX_IN_FLIGHT slot meanwhile.
 PACED_IN_FLIGHT = 2
+# Workday answers HTTP 429 to everyone once one runner IP has asked too much. So a full run
+# polls only this many companies of a shared domain, the ones not tried for longest, and
+# stops asking that domain after a few 429s. The rest wait for the next run.
+PACED_PER_RUN = 15
+MAX_429_PER_DOMAIN = 3
 COMPANY_TIMEOUT = 120  # seconds, all requests of one company together
 
 
@@ -56,8 +61,22 @@ def target_domain(target: Target) -> str | None:
     return None
 
 
+def pick_for_run(targets: list[Target], state: State) -> tuple[list[Target], list[Target]]:
+    """(poll now, wait for a later run): rotates the companies of each shared domain."""
+    by_domain: dict[str, list[Target]] = {}
+    for t in targets:
+        if (d := target_domain(t)):
+            by_domain.setdefault(d, []).append(t)
+    later: set[str] = set()
+    for group in by_domain.values():
+        group.sort(key=lambda t: state.health.get(t.company, {}).get("last_try") or "")
+        later |= {t.company for t in group[PACED_PER_RUN:]}
+    return [t for t in targets if t.company not in later], [t for t in targets if t.company in later]
+
+
 async def poll_one(client, sem: asyncio.Semaphore, target: Target,
-                   domain_sems: dict[str, asyncio.Semaphore] | None = None) -> Result:
+                   domain_sems: dict[str, asyncio.Semaphore] | None = None,
+                   hits_429: dict[str, int] | None = None) -> Result:
     res = Result(target=target)
     adapter = get_adapter(target)
     if adapter is None:
@@ -65,12 +84,18 @@ async def poll_one(client, sem: asyncio.Semaphore, target: Target,
         return res
     domain = target_domain(target)
     domain_sem = (domain_sems or {}).get(domain) if domain else None
+    hits = hits_429 if hits_429 is not None else {}
     async with domain_sem or contextlib.nullcontext(), sem:
+        if domain and hits.get(domain, 0) >= MAX_429_PER_DOMAIN:
+            res.skipped = f"{domain} is rate limiting; next run"
+            return res
         try:
             res.jobs = await asyncio.wait_for(adapter(client, target), timeout=COMPANY_TIMEOUT)
             res.ok = True
         except RateLimited as exc:
             res.error, res.rate_limited = str(exc), True
+            if domain:
+                hits[domain] = hits.get(domain, 0) + 1
         except FetchError as exc:
             res.error = str(exc)
         except asyncio.TimeoutError:
@@ -83,11 +108,12 @@ async def poll_one(client, sem: asyncio.Semaphore, target: Target,
 async def poll_all(targets: list[Target]) -> list[Result]:
     sem = asyncio.Semaphore(MAX_IN_FLIGHT)
     domain_sems: dict[str, asyncio.Semaphore] = {}
+    hits_429: dict[str, int] = {}
     for t in targets:
         if (d := target_domain(t)) and d not in domain_sems:
             domain_sems[d] = asyncio.Semaphore(PACED_IN_FLIGHT)
     async with make_client() as client:
-        return list(await asyncio.gather(*(poll_one(client, sem, t, domain_sems) for t in targets)))
+        return list(await asyncio.gather(*(poll_one(client, sem, t, domain_sems, hits_429) for t in targets)))
 
 
 def select_targets(targets: list[Target], only: str | None) -> list[Target]:
@@ -107,6 +133,7 @@ def apply_results(results: list[Result], state: State, filters: Filters, now: da
         if r.skipped:
             continue
         company = r.target.company
+        state.health.setdefault(company, {})["last_try"] = iso(now)
         if not r.ok:
             r.fails = state.record_fail(company, r.error, now, rate_limited=r.rate_limited)
             continue
@@ -145,6 +172,16 @@ def print_table(results: list[Result], out=sys.stdout) -> None:
           f"{sum(len(r.new) for r in results)} new matching jobs", file=out)
 
 
+def print_samples(results: list[Result], per_company: int = 8, out=sys.stdout) -> None:
+    """Debug view for `--dry-run --only X`: what the source returned, and what the filters kept."""
+    for r in results:
+        kept = {j.job_id for j in r.matching}
+        print(f"\n[{r.target.company}] {len(r.jobs)} returned, {len(kept)} matching", file=out)
+        for j in sorted(r.jobs, key=lambda j: j.job_id not in kept)[:per_company]:
+            mark = "+" if j.job_id in kept else "-"
+            print(f"  {mark} {j.title} | {j.location or '(no location)'} | {j.posted} | {j.url}", file=out)
+
+
 def write_step_summary(results: list[Result], new_count: int) -> None:
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
@@ -166,7 +203,13 @@ def write_output(name: str, value) -> None:
             fh.write(f"{name}={value}\n")
 
 
-def health_alerts(results: list[Result], state: State) -> list[tuple[str, int, str]]:
+def _stale(state: State, company: str, now: datetime) -> bool:
+    """True when the last good poll is more than a day old. Never polled OK yet: not stale."""
+    last = parse_iso(state.health.get(company, {}).get("last_ok"))
+    return last is not None and now - last > timedelta(days=1)
+
+
+def health_alerts(results: list[Result], state: State, now: datetime | None = None) -> list[tuple[str, int, str]]:
     """[(company, new_alert_level, text)].
 
     Alert once when a company reaches 3 fails in a row, again at 12, and once when it
@@ -174,6 +217,7 @@ def health_alerts(results: list[Result], state: State) -> list[tuple[str, int, s
     retried next run instead of being lost.
     """
     out = []
+    now = now or now_utc()
     for r in results:
         if r.skipped:
             continue
@@ -182,6 +226,8 @@ def health_alerts(results: list[Result], state: State) -> list[tuple[str, int, s
         if r.ok:
             if alerted:
                 out.append((company, 0, messages.recovered_alert(company)))
+        elif r.rate_limited and target_domain(r.target) and not _stale(state, company, now):
+            continue   # a shared-domain 429 is not a broken endpoint; it shows in the digest
         elif r.fails >= 12 and alerted < 12:
             out.append((company, 12, messages.fail_alert(company, r.fails, r.error)))
         elif r.fails >= 3 and alerted < 3:
@@ -228,7 +274,7 @@ async def notify(channels: list, results: list[Result], state: State, targets: l
             else:
                 print("new jobs were not delivered; they will be sent again next run")
 
-        alerts = health_alerts(results, state)
+        alerts = health_alerts(results, state, now)
         if alerts:
             texts = [a[2] for a in alerts]
             if await deliver(channels, "alerts", lambda ch: ch.send_alerts(client, texts)):
@@ -269,12 +315,17 @@ async def run(args) -> int:
             results.append(Result(target=t, skipped="429 cooldown (1h)"))
         else:
             to_poll.append(t)
+    if not args.only:
+        to_poll, later = pick_for_run(to_poll, state)
+        results += [Result(target=t, skipped="waiting its turn (shared rate limit)") for t in later]
     results += await poll_all(to_poll)
     apply_results(results, state, filters, now)
 
     sent = await notify(channels, results, state, enabled, now, full_run=not args.only)
 
     print_table(results)
+    if args.dry_run and args.only:
+        print_samples(results)
     write_step_summary(results, sent)
     write_output("new_jobs", sent)
     if args.dry_run and not args.save_state:

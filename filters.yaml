@@ -43,6 +43,11 @@ include_titles:
   - platform engineer
   - member of technical staff
   - mts
+  # Titles used by companies that don't write "software engineer"
+  - software engr          # Honeywell
+  - sw eng                 # Northern Trust
+  - engineer ii cloud      # CrowdStrike "Engineer II - Cloud"
+  - engineer iii cloud
 
 # Title must NOT contain any of these as whole words.
 # "vp" does not match "AVP" (whole-word match). "Vice President" is dropped too, but
