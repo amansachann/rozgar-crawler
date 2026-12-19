@@ -6,7 +6,7 @@ from typing import Awaitable, Callable
 
 from ..config import Target
 from ..models import Job
-from . import ashby, eightfold, greenhouse, lever, oracle, smartrecruiters, workday
+from . import ashby, eightfold, greenhouse, lever, oracle, rippling, smartrecruiters, workday
 from .custom import amazon, atlassian, jpmc, microsoft
 from .html import apple, avature, deshaw, goldman, google, phb, talentbrew, urban_company
 
@@ -30,8 +30,14 @@ async def _qualcomm(client, target):
     return await eightfold.fetch(client, target.company, target.params["url"], pages=2)
 
 
-async def _morgan_stanley(client, target):
+async def _eightfold_api(client, target):
     return await eightfold.fetch(client, target.company, target.params["api"], pages=2)
+
+
+async def _oracle_site(client, target):
+    """Oracle career site: `url` is the public ".../sites/{site}/jobs" page, `api` the REST call."""
+    link = target.params["url"].removesuffix("/jobs") + "/job/{id}"
+    return await oracle.fetch(client, target.company, target.params["api"], link)
 
 
 # custom_json and html targets have one adapter per company, keyed by company name.
@@ -54,11 +60,19 @@ BY_COMPANY: dict[str, Fetcher] = {
     "Uber": _uber,
     "Intuit": talentbrew.fetch,
     "Lowe's India": workday.fetch,
-    "Morgan Stanley": _morgan_stanley,
+    "Morgan Stanley": _eightfold_api,
     "Disney": talentbrew.fetch,
     "Goldman Sachs": goldman.fetch,
     "D.E. Shaw": deshaw.fetch,
     "DBS": workday.fetch,
+    "Palo Alto Networks": talentbrew.fetch,
+    "BNY": _oracle_site,
+    "Honeywell": _oracle_site,
+    "Icertis": _oracle_site,
+    "American Express": _eightfold_api,
+    "John Deere": _eightfold_api,
+    "BMC": partial(avature.fetch, offset_param="jobOffset"),
+    "Rippling": rippling.fetch,
 }
 
 

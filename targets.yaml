@@ -1,4 +1,4 @@
-# JobPilot targets (109 companies: 108 polled, 1 disabled)
+# JobPilot targets (149 companies: 136 polled, 13 disabled)
 # Source: JobPilot Tracker sheet, 2026-12-04.
 # Each block is one ATS type, so one adapter covers the whole block.
 
@@ -50,6 +50,17 @@ workday:
   - {company: Itron, host: itron.wd5.myworkdayjobs.com, site: Itron}
   - {company: AVEVA, host: aveva.wd3.myworkdayjobs.com, site: AVEVA_careers}
   - {company: ReliaQuest, host: reliaquest.wd5.myworkdayjobs.com, site: ReliaQuest_Careers}
+  # Added 2026-12-20
+  - {company: CrowdStrike, host: crowdstrike.wd5.myworkdayjobs.com, site: crowdstrikecareers}
+  - {company: Expedia Group, host: expedia.wd108.myworkdayjobs.com, site: search}
+  - {company: BlackRock, host: blackrock.wd1.myworkdayjobs.com, site: BlackRock_Professional}
+  - {company: Northern Trust, host: ntrs.wd1.myworkdayjobs.com, site: northerntrust}
+  - {company: LSEG, host: lseg.wd3.myworkdayjobs.com, site: Careers}
+  - {company: State Street, host: statestreet.wd1.myworkdayjobs.com, site: Global}
+  - {company: Franklin Templeton, host: franklintempleton.wd5.myworkdayjobs.com, site: Primary-External-1}
+  - {company: Red Hat, host: redhat.wd5.myworkdayjobs.com, site: jobs}
+  - {company: Qualys, host: qualys.wd5.myworkdayjobs.com, site: Careers}
+  - {company: S&P Global, host: spgi.wd5.myworkdayjobs.com, site: SPGI_Careers}
 
 # Greenhouse: GET https://boards-api.greenhouse.io/v1/boards/{token}/jobs
 greenhouse:
@@ -74,6 +85,15 @@ greenhouse:
   - {company: Legion, token: legion}
   - {company: 6sense, token: 6sense}
   - {company: DeepIntent, token: deepintent}
+  # Added 2026-12-20
+  - {company: Arcesium, token: arcesiumllc}
+  - {company: Cloudflare, token: cloudflare}
+  - {company: MongoDB, token: mongodb}
+  - {company: Zscaler, token: zscaler}
+  - {company: Groww, token: groww}
+  - {company: Coinbase, token: coinbase}
+  - {company: Druva, token: druva}
+  - {company: PubMatic, token: pubmatic}
 
 # Lever: GET https://api.lever.co/v0/postings/{slug}?mode=json
 lever:
@@ -88,6 +108,7 @@ lever:
   - {company: Onit, slug: onit}
   - {company: JumpCloud, slug: jumpcloud}
   - {company: Outreach, slug: outreach}
+  - {company: Zeta, slug: zeta}          # zeta.tech (banking), not Zeta Global. Added 2026-12-20
 
 # Ashby: GET https://api.ashbyhq.com/posting-api/job-board/{org}
 ashby:
@@ -96,6 +117,7 @@ ashby:
   - {company: LG Ad Solutions, org: lgads}
   - {company: Interview Kickstart, org: interview-kickstart}
   - {company: Level AI, org: Level-AI}
+  - {company: Snowflake, org: snowflake}   # Added 2026-12-20; org name not confirmed yet
 
 # SmartRecruiters: GET https://api.smartrecruiters.com/v1/companies/{id}/postings?limit=100 (paginate with offset)
 smartrecruiters:
@@ -191,6 +213,83 @@ html:
     workday_host: dbs.wd3.myworkdayjobs.com
     workday_site: DBS_Careers
     queries: ["Hyderabad", "developer India"]
+
+  # ---- Added 2026-12-20 ----
+  - company: Palo Alto Networks
+    url: "https://jobs.paloaltonetworks.com/en/location/bengaluru-jobs/47263/1269750-1267701-1277333/4"
+    pages: 6      # ~88 Bengaluru jobs, 15 per page
+  - company: BNY
+    url: "https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY-Careers/jobs"
+    api: "https://eofe.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=BNY-Careers,location=India,limit=100,sortBy=POSTING_DATES_DESC"
+  - company: Honeywell
+    url: "https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywell/jobs"
+    api: "https://ibqbjb.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=Honeywell,location=India,limit=100,sortBy=POSTING_DATES_DESC"
+  - company: Icertis
+    url: "https://iaaviz.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Jobs-at-Icertis/jobs"
+    api: "https://iaaviz.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=Jobs-at-Icertis,location=India,limit=100,sortBy=POSTING_DATES_DESC"
+  - company: American Express
+    url: "https://aexp.eightfold.ai/careers?domain=aexp.com&location=India"
+    api: "https://aexp.eightfold.ai/api/pcsx/search?domain=aexp.com&query=&location=India&start=0&sort_by=timestamp"
+  - company: John Deere
+    url: "https://johndeere.eightfold.ai/careers?domain=johndeere.com&location=India"
+    api: "https://johndeere.eightfold.ai/api/pcsx/search?domain=johndeere.com&query=&location=India&start=0&sort_by=timestamp"
+  - company: BMC
+    url: "https://jobs.bmc.com/Careers/SearchJobs/"
+    api: "https://jobs.bmc.com/Careers/SearchJobs/?listFilterMode=1"
+    pages: 5
+  - company: Rippling
+    url: "https://ats.rippling.com/rippling/jobs"
+    api: "https://api.rippling.com/platform/api/ats/v1/board/rippling/jobs"
+
+  # Known company, feed not found yet. Not polled; listed so they are not forgotten.
+  - company: Cohesity
+    url: "https://careers.cohesity.com/open-positions"
+    disabled: true
+    reason: "Workday behind a custom page; tenant host and site name not found yet."
+  - company: Meta
+    url: "https://www.metacareers.com/bangalorejobsearch/"
+    disabled: true
+    reason: "JS app, no public job feed found."
+  - company: Flipkart
+    url: "https://www.flipkartcareers.com/"
+    disabled: true
+    reason: "Official feed not found yet."
+  - company: Blinkit / Zomato
+    url: "https://www.zomato.com/careers"
+    disabled: true
+    reason: "Official feed not found yet."
+  - company: UBS
+    url: "https://jobs.ubs.com/"
+    disabled: true
+    reason: "BrassRing (TGnewUI) site; needs its own adapter."
+  - company: HSBC
+    url: "https://mycareer.hsbc.com/en_GB/external"
+    disabled: true
+    reason: "Avature site; live listing URL not confirmed."
+  - company: MSCI
+    url: "https://careers.msci.com/"
+    disabled: true
+    reason: "Custom careers site; needs its own adapter."
+  - company: NatWest Group
+    url: "https://jobs.natwestgroup.com/search/jobs/in/country/india"
+    disabled: true
+    reason: "Server-rendered list (25 per page); needs its own adapter."
+  - company: SAP
+    url: "https://jobs.sap.com/go/India/8807201/"
+    disabled: true
+    reason: "Custom site; needs its own adapter."
+  - company: bp
+    url: "https://careers.bp.com/professionals/technical-solutions-india"
+    disabled: true
+    reason: "JS search; needs its own adapter."
+  - company: Pine Labs
+    url: "https://www.pinelabs.com/careers"
+    disabled: true
+    reason: "Official feed not found yet."
+  - company: Delhivery
+    url: "https://www.delhivery.com/careers"
+    disabled: true
+    reason: "Official feed not found yet."
 
 # Not polled yet: JS apps whose API still has to be found. (All three moved to `html`.)
 todo: []
