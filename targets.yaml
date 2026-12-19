@@ -1,4 +1,4 @@
-# JobPilot targets (149 companies: 140 polled, 9 disabled)
+# JobPilot targets (149 companies: 138 polled, 11 disabled)
 # Source: JobPilot Tracker sheet, 2026-12-04.
 # Each block is one ATS type, so one adapter covers the whole block.
 
@@ -246,9 +246,9 @@ html:
 
   # Known company, feed not found yet. Not polled; listed so they are not forgotten.
   - company: Cohesity
-    url: "https://careers.cohesity.com/open-positions"
+    url: "https://www.cohesity.com/careers/open-positions/"
     disabled: true
-    reason: "Workday behind a custom page; tenant host and site name not found yet."
+    reason: "List is drawn by JavaScript; needs a real browser."
   - company: Meta
     url: "https://www.metacareers.com/bangalorejobsearch/"
     disabled: true
@@ -256,7 +256,7 @@ html:
   - company: Flipkart
     url: "https://flipkart.turbohire.co/careerpage/4d757ba0-3d57-448a-b82c-238ed87ac90f"
     disabled: true
-    reason: "Official feed not found yet."
+    reason: "TurboHire JS app, needs a real browser. Only 4 warehouse/supply-chain roles open on 2026-12-20."
   - company: Blinkit / Zomato
     url: "https://www.eternal.com/careers/"
     disabled: true
@@ -266,17 +266,16 @@ html:
     api: "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=searchResults&SearchType=linkquery&LinkID=15602"   # India
   - company: HSBC
     url: "https://mycareer.hsbc.com/en_GB/external"
-    api: "https://mycareer.hsbc.com/en_GB/external/SearchJobs/India?listFilterMode=1"
-    pages: 3
+    disabled: true
+    reason: "Site does not accept connections from GitHub runners (2026-12-20)."
   - company: MSCI
     url: "https://careers.msci.com/"
     disabled: true
     reason: "Custom careers site; needs its own adapter."
   - company: NatWest Group
     url: "https://jobs.natwestgroup.com/search/jobs/in/country/india"
-    api: "https://jobs.natwestgroup.com/search/jobs/in/country/india"
-    more: ["https://jobs.natwestgroup.com/search/jobs/in/country/india?page=2"]
-    link_pattern: '/jobs/(\d+)-'
+    disabled: true
+    reason: "Site refuses the bot (HTTP 403 from GitHub runners, 2026-12-20)."
   - company: SAP
     url: "https://jobs.sap.com/go/India/8807201/"
     api: "https://jobs.sap.com/go/India/8807201/?q=&sortColumn=referencedate&sortDirection=desc"
@@ -288,11 +287,11 @@ html:
   - company: Pine Labs
     url: "https://www.pinelabs.com/careers"
     disabled: true
-    reason: "Official feed not found yet."
+    reason: "Careers page links to no job list (button goes nowhere, 2026-12-20)."
   - company: Delhivery
     url: "https://delhivery.darwinbox.in/ms/candidate/careers"
     disabled: true
-    reason: "Official feed not found yet."
+    reason: "Darwinbox JS app; needs a real browser."
 
 # Not polled yet: JS apps whose API still has to be found. (All three moved to `html`.)
 todo: []

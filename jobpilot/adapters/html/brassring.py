@@ -2,6 +2,7 @@
 hidden input (#preLoadJSON)."""
 from __future__ import annotations
 
+import html as htmllib
 import json
 
 from ...http import get_text
@@ -36,7 +37,7 @@ def parse(company: str, html: str) -> list[Job]:
         loc = "; ".join(dict.fromkeys(v for k, v in q.items()
                                       if v and any(w in k for w in ("city", "location", "country")) or k == "formtext23" and v))
         if jid:
-            out.append(Job(company=company, job_id=jid, title=q.get("jobtitle", ""), location=loc,
+            out.append(Job(company=company, job_id=jid, title=htmllib.unescape(q.get("jobtitle", "")), location=loc,
                            posted=q.get("lastupdated", ""), url=r.get("Link") or ""))
     return out
 

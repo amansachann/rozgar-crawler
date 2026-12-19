@@ -74,11 +74,9 @@ BY_COMPANY: dict[str, Fetcher] = {
     "John Deere": _eightfold_api,
     "BMC": partial(avature.fetch, offset_param="jobOffset"),
     "Rippling": rippling.fetch,
-    "NatWest Group": cards.fetch,
     "SAP": cards.fetch,
     "Franklin Templeton": phenom.fetch,
     "UBS": brassring.fetch,
-    "HSBC": partial(avature.fetch, offset_param="pipelineOffset"),
 }
 
 

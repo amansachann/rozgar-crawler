@@ -1,6 +1,6 @@
 # JobPilot
 
-Checks ~140 company career portals every 15 minutes on GitHub Actions, finds **new**
+Checks ~138 company career portals every 15 minutes on GitHub Actions, finds **new**
 SDE-2 / backend jobs in Pune, Hyderabad, Mumbai, Gurugram, Bengaluru or remote India,
 and sends them to your Telegram and (optionally) your email. It also tells you when a company's endpoint breaks.
 
@@ -120,10 +120,12 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
   wait it asks for (up to 20s); a second 429 skips it for an hour.
 - **Workday** rate-limits all its `*.myworkdayjobs.com` sites together, and GitHub's runner
   IPs are shared, so Workday is polled at most 2 companies at a time and 1 request per second
-  across the whole run. A full run takes about 2–3 minutes because of this.
+  across the whole run. A full run takes about 2–3 minutes because of this. Each run polls only
+  15 Workday companies, the ones not tried for longest, and stops after three 429s, so each one
+  comes up about once an hour. A 429 alone sends a fail alert only after a day without a good poll.
 - **Microsoft** sits behind bot protection and sometimes answers 429 / a block page; that
   shows up as a health alert, never a crash.
-- 9 companies are listed but **disabled** (Standard Chartered, Meta, Flipkart, ...): no usable feed yet; see `reason` in `targets.yaml`.
+- 11 companies are listed but **disabled** (Standard Chartered, Meta, Flipkart, ...): no usable feed yet; see `reason` in `targets.yaml`.
 - GitHub disables scheduled workflows in public repos with no activity for 60 days. The
   state commits this workflow makes normally keep the repo active; if GitHub ever emails
   that the workflow was disabled, re-enable it on the Actions tab.

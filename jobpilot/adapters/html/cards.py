@@ -30,6 +30,8 @@ def parse(company: str, html: str, base_url: str, link_pattern: str) -> list[Job
                 break
             card = up
         rest = squash(card.text(separator=" ")).replace(title, " ")
+        if (m := re.search(r"Locations\s*:\s*(.+?)\s*(?:Display Date|Work Pattern|$)", rest)):   # SAP
+            rest = m.group(1)
         out.append(Job(company=company, job_id=jid, title=title, location=squash(rest)[:120],
                        url=urljoin(base_url, a.attributes["href"])))
     return out
