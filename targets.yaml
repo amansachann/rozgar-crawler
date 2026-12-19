@@ -229,10 +229,10 @@ html:
     api: "https://iaaviz.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=Jobs-at-Icertis,location=India,limit=100,sortBy=POSTING_DATES_DESC"
   - company: American Express
     url: "https://aexp.eightfold.ai/careers?domain=aexp.com&location=India"
-    api: "https://aexp.eightfold.ai/api/pcsx/search?domain=aexp.com&query=&location=India&start=0&sort_by=timestamp"
+    api: "https://aexp.eightfold.ai/api/apply/v2/jobs?domain=aexp.com&location=India&start=0&num=10&sort_by=timestamp"
   - company: John Deere
     url: "https://johndeere.eightfold.ai/careers?domain=johndeere.com&location=India"
-    api: "https://johndeere.eightfold.ai/api/pcsx/search?domain=johndeere.com&query=&location=India&start=0&sort_by=timestamp"
+    api: "https://johndeere.eightfold.ai/api/apply/v2/jobs?domain=johndeere.com&location=India&start=0&num=10&sort_by=timestamp"
   - company: BMC
     url: "https://jobs.bmc.com/Careers/SearchJobs/"
     api: "https://jobs.bmc.com/Careers/SearchJobs/?listFilterMode=1"

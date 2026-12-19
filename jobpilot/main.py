@@ -145,6 +145,16 @@ def print_table(results: list[Result], out=sys.stdout) -> None:
           f"{sum(len(r.new) for r in results)} new matching jobs", file=out)
 
 
+def print_samples(results: list[Result], per_company: int = 8, out=sys.stdout) -> None:
+    """Debug view for `--dry-run --only X`: what the source returned, and what the filters kept."""
+    for r in results:
+        kept = {j.job_id for j in r.matching}
+        print(f"\n[{r.target.company}] {len(r.jobs)} returned, {len(kept)} matching", file=out)
+        for j in sorted(r.jobs, key=lambda j: j.job_id not in kept)[:per_company]:
+            mark = "+" if j.job_id in kept else "-"
+            print(f"  {mark} {j.title} | {j.location or '(no location)'} | {j.posted} | {j.url}", file=out)
+
+
 def write_step_summary(results: list[Result], new_count: int) -> None:
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
@@ -275,6 +285,8 @@ async def run(args) -> int:
     sent = await notify(channels, results, state, enabled, now, full_run=not args.only)
 
     print_table(results)
+    if args.dry_run and args.only:
+        print_samples(results)
     write_step_summary(results, sent)
     write_output("new_jobs", sent)
     if args.dry_run and not args.save_state:

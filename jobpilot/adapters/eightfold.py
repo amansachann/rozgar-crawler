@@ -27,12 +27,12 @@ def parse(company: str, data, origin: str) -> list[Job]:
         jid = p.get("id") or p.get("displayJobId")
         if not jid:
             continue
-        locs = p.get("locations") or p.get("standardizedLocations") or []
-        path = p.get("positionUrl") or f"/careers/job/{jid}"
+        locs = p.get("locations") or p.get("standardizedLocations") or p.get("location") or []
+        path = p.get("positionUrl") or p.get("canonicalPositionUrl") or f"/careers/job/{jid}"
         url = path if path.startswith("http") else origin + path
         out.append(Job(company=company, job_id=str(jid), title=p.get("name") or p.get("title") or "",
                        location="; ".join(locs) if isinstance(locs, list) else str(locs),
-                       posted=_posted(p.get("postedTs")), url=url))
+                       posted=_posted(p.get("postedTs") or p.get("t_create")), url=url))
     return out
 
 
