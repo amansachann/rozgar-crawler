@@ -1,4 +1,4 @@
-# JobPilot targets (149 companies: 136 polled, 13 disabled)
+# JobPilot targets (149 companies: 135 polled, 14 disabled)
 # Source: JobPilot Tracker sheet, 2026-12-04.
 # Each block is one ATS type, so one adapter covers the whole block.
 
@@ -229,14 +229,15 @@ html:
     api: "https://iaaviz.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=Jobs-at-Icertis,location=India,limit=100,sortBy=POSTING_DATES_DESC"
   - company: American Express
     url: "https://aexp.eightfold.ai/careers?domain=aexp.com&location=India"
-    api: "https://aexp.eightfold.ai/api/apply/v2/jobs?domain=aexp.com&location=India&start=0&num=10&sort_by=timestamp"
+    disabled: true
+    reason: "Both Eightfold job APIs answer 404 (checked 2026-12-20); needs another feed."
   - company: John Deere
     url: "https://johndeere.eightfold.ai/careers?domain=johndeere.com&location=India"
-    api: "https://johndeere.eightfold.ai/api/apply/v2/jobs?domain=johndeere.com&location=India&start=0&num=10&sort_by=timestamp"
+    api: "https://johndeere.eightfold.ai/api/pcsx/search?domain=johndeere.com&query=&location=Pune%2C%20Maharashtra%2C%20India&start=0&sort_by=timestamp"
   - company: BMC
     url: "https://jobs.bmc.com/Careers/SearchJobs/"
-    api: "https://jobs.bmc.com/Careers/SearchJobs/?listFilterMode=1"
-    pages: 5
+    api: "https://jobs.bmc.com/Careers/SearchJobs/India?listFilterMode=1"
+    pages: 8      # 6 per page, not newest first
   - company: Rippling
     url: "https://ats.rippling.com/rippling/jobs"
     api: "https://api.rippling.com/platform/api/ats/v1/board/rippling/jobs"

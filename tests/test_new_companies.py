@@ -39,3 +39,22 @@ def test_new_title_words():
     for title in ("Software Engr II", "Sr Lead, SW Eng", "Engineer II - Cloud", "Engineer III - Cloud"):
         assert f.title_ok(title), title
     assert not f.title_ok("Technical Support Engineer II")
+
+
+def test_talentbrew_city_from_url():
+    from jobpilot.adapters.html import talentbrew
+    html = ('<section id="search-results"><div id="search-results-list"><a data-job-id="1" '
+            'href="/en/job/bengaluru/sr-it-software-engineer/47263/1"><h2>Sr IT Software Engineer</h2></a></div></section>')
+    jobs, pages = talentbrew.parse("Palo Alto Networks", html, "https://jobs.paloaltonetworks.com/")
+    assert pages == 0 and Filters(load_filters()).matches(jobs[0])
+
+
+@respx.mock
+async def test_greenhouse_city_in_custom_field():
+    t = next(t for t in load_targets() if t.company == "Cloudflare")
+    respx.get(url__startswith="https://boards-api.greenhouse.io/").mock(return_value=httpx.Response(200, json={"jobs": [
+        {"id": 1, "title": "Software Engineer", "location": {"name": "Hybrid"}, "absolute_url": "https://x/1",
+         "metadata": [{"name": "Job Posting Location", "value": ["Bengaluru, India"]}]}]}))
+    async with make_client() as client:
+        jobs = await get_adapter(t)(client, t)
+    assert jobs[0].location == "Hybrid; Bengaluru, India"
