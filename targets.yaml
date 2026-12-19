@@ -1,4 +1,4 @@
-# JobPilot targets (149 companies: 135 polled, 14 disabled)
+# JobPilot targets (149 companies: 140 polled, 9 disabled)
 # Source: JobPilot Tracker sheet, 2026-12-04.
 # Each block is one ATS type, so one adapter covers the whole block.
 
@@ -57,7 +57,6 @@ workday:
   - {company: Northern Trust, host: ntrs.wd1.myworkdayjobs.com, site: northerntrust}
   - {company: LSEG, host: lseg.wd3.myworkdayjobs.com, site: Careers}
   - {company: State Street, host: statestreet.wd1.myworkdayjobs.com, site: Global}
-  - {company: Franklin Templeton, host: franklintempleton.wd5.myworkdayjobs.com, site: Primary-External-1}
   - {company: Red Hat, host: redhat.wd5.myworkdayjobs.com, site: jobs}
   - {company: Qualys, host: qualys.wd5.myworkdayjobs.com, site: Careers}
   - {company: S&P Global, host: spgi.wd5.myworkdayjobs.com, site: SPGI_Careers}
@@ -228,9 +227,12 @@ html:
     url: "https://iaaviz.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Jobs-at-Icertis/jobs"
     api: "https://iaaviz.fa.ocs.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=Jobs-at-Icertis,location=India,limit=100,sortBy=POSTING_DATES_DESC"
   - company: American Express
-    url: "https://aexp.eightfold.ai/careers?domain=aexp.com&location=India"
-    disabled: true
-    reason: "Both Eightfold job APIs answer 404 (checked 2026-12-20); needs another feed."
+    url: "https://egug.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs"
+    api: "https://egug.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList&finder=findReqs;siteNumber=CX_1,locationId=300000000228786,limit=100,sortBy=POSTING_DATES_DESC"   # India
+  - company: Franklin Templeton
+    url: "https://careers.franklintempleton.com/us/en/search-results"
+    api: "https://careers.franklintempleton.com/us/en/search-results?keywords=software%20hyderabad"
+    more: ["https://careers.franklintempleton.com/us/en/search-results?keywords=engineer%20hyderabad"]
   - company: John Deere
     url: "https://johndeere.eightfold.ai/careers?domain=johndeere.com&location=India"
     api: "https://johndeere.eightfold.ai/api/pcsx/search?domain=johndeere.com&query=&location=Pune%2C%20Maharashtra%2C%20India&start=0&sort_by=timestamp"
@@ -252,33 +254,33 @@ html:
     disabled: true
     reason: "JS app, no public job feed found."
   - company: Flipkart
-    url: "https://www.flipkartcareers.com/"
+    url: "https://flipkart.turbohire.co/careerpage/4d757ba0-3d57-448a-b82c-238ed87ac90f"
     disabled: true
     reason: "Official feed not found yet."
   - company: Blinkit / Zomato
-    url: "https://www.zomato.com/careers"
+    url: "https://www.eternal.com/careers/"
     disabled: true
-    reason: "Official feed not found yet."
+    reason: "No public openings: Eternal takes applications only through employee referrals (its careers page, 2026-12-20)."
   - company: UBS
     url: "https://jobs.ubs.com/"
-    disabled: true
-    reason: "BrassRing (TGnewUI) site; needs its own adapter."
+    api: "https://jobs.ubs.com/TGnewUI/Search/home/HomeWithPreLoad?partnerid=25008&siteid=5012&PageType=searchResults&SearchType=linkquery&LinkID=15602"   # India
   - company: HSBC
     url: "https://mycareer.hsbc.com/en_GB/external"
-    disabled: true
-    reason: "Avature site; live listing URL not confirmed."
+    api: "https://mycareer.hsbc.com/en_GB/external/SearchJobs/India?listFilterMode=1"
+    pages: 3
   - company: MSCI
     url: "https://careers.msci.com/"
     disabled: true
     reason: "Custom careers site; needs its own adapter."
   - company: NatWest Group
     url: "https://jobs.natwestgroup.com/search/jobs/in/country/india"
-    disabled: true
-    reason: "Server-rendered list (25 per page); needs its own adapter."
+    api: "https://jobs.natwestgroup.com/search/jobs/in/country/india"
+    more: ["https://jobs.natwestgroup.com/search/jobs/in/country/india?page=2"]
+    link_pattern: '/jobs/(\d+)-'
   - company: SAP
     url: "https://jobs.sap.com/go/India/8807201/"
-    disabled: true
-    reason: "Custom site; needs its own adapter."
+    api: "https://jobs.sap.com/go/India/8807201/?q=&sortColumn=referencedate&sortDirection=desc"
+    link_pattern: '/(?:job/[^?]*|en/jobs)/(\d+)/'
   - company: bp
     url: "https://careers.bp.com/professionals/technical-solutions-india"
     disabled: true
@@ -288,7 +290,7 @@ html:
     disabled: true
     reason: "Official feed not found yet."
   - company: Delhivery
-    url: "https://www.delhivery.com/careers"
+    url: "https://delhivery.darwinbox.in/ms/candidate/careers"
     disabled: true
     reason: "Official feed not found yet."
 

@@ -1,6 +1,6 @@
 # JobPilot
 
-Checks ~135 company career portals every 15 minutes on GitHub Actions, finds **new**
+Checks ~140 company career portals every 15 minutes on GitHub Actions, finds **new**
 SDE-2 / backend jobs in Pune, Hyderabad, Mumbai, Gurugram, Bengaluru or remote India,
 and sends them to your Telegram and (optionally) your email. It also tells you when a company's endpoint breaks.
 
@@ -123,7 +123,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
   across the whole run. A full run takes about 2–3 minutes because of this.
 - **Microsoft** sits behind bot protection and sometimes answers 429 / a block page; that
   shows up as a health alert, never a crash.
-- 14 companies are listed but **disabled** (Standard Chartered, UBS, HSBC, SAP, ...): no usable feed yet; see `reason` in `targets.yaml`.
+- 9 companies are listed but **disabled** (Standard Chartered, Meta, Flipkart, ...): no usable feed yet; see `reason` in `targets.yaml`.
 - GitHub disables scheduled workflows in public repos with no activity for 60 days. The
   state commits this workflow makes normally keep the repo active; if GitHub ever emails
   that the workflow was disabled, re-enable it on the Actions tab.

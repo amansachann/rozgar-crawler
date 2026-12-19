@@ -8,7 +8,8 @@ from ..config import Target
 from ..models import Job
 from . import ashby, eightfold, greenhouse, lever, oracle, rippling, smartrecruiters, workday
 from .custom import amazon, atlassian, jpmc, microsoft
-from .html import apple, avature, deshaw, goldman, google, phb, talentbrew, urban_company
+from .html import (apple, avature, brassring, cards, deshaw, goldman, google, phb, phenom,
+                   talentbrew, urban_company)
 
 Fetcher = Callable[..., Awaitable[list[Job]]]
 
@@ -69,10 +70,15 @@ BY_COMPANY: dict[str, Fetcher] = {
     "BNY": _oracle_site,
     "Honeywell": _oracle_site,
     "Icertis": _oracle_site,
-    "American Express": _eightfold_api,
+    "American Express": _oracle_site,
     "John Deere": _eightfold_api,
     "BMC": partial(avature.fetch, offset_param="jobOffset"),
     "Rippling": rippling.fetch,
+    "NatWest Group": cards.fetch,
+    "SAP": cards.fetch,
+    "Franklin Templeton": phenom.fetch,
+    "UBS": brassring.fetch,
+    "HSBC": partial(avature.fetch, offset_param="pipelineOffset"),
 }
 
 
