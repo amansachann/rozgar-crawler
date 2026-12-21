@@ -3,9 +3,9 @@
   "fails_in_a_row": 0,
   "jobs_returned": 35,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "AVEVA": {
   "fails_in_a_row": 4,
@@ -20,74 +20,74 @@
   "fails_in_a_row": 0,
   "jobs_returned": 41,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Addepar": {
   "fails_in_a_row": 0,
   "jobs_returned": 106,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Adobe": {
-  "fails_in_a_row": 2,
+  "fails_in_a_row": 3,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (adobe.wd5.myworkdayjobs.com)",
   "last_ok": "2026-12-19T19:20:18Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T01:22:23Z",
-  "skip_until": "2026-12-20T02:22:23Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "Airbnb": {
   "fails_in_a_row": 0,
   "jobs_returned": 190,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Amazon": {
   "fails_in_a_row": 0,
   "jobs_returned": 100,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "American Express": {
   "fails_in_a_row": 0,
-  "jobs_returned": 65,
+  "jobs_returned": 72,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Apple": {
   "fails_in_a_row": 0,
   "jobs_returned": 40,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Arcesium": {
   "fails_in_a_row": 0,
   "jobs_returned": 37,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Atlassian": {
   "fails_in_a_row": 0,
   "jobs_returned": 0,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Autodesk": {
   "fails_in_a_row": 3,
@@ -102,17 +102,17 @@
   "fails_in_a_row": 0,
   "jobs_returned": 24,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "BNY": {
   "fails_in_a_row": 0,
   "jobs_returned": 100,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Bank of America": {
   "fails_in_a_row": 3,
@@ -124,22 +124,22 @@
   "skip_until": "2026-12-20T22:14:13Z"
  },
  "Barclays": {
-  "fails_in_a_row": 4,
+  "fails_in_a_row": 5,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (barclays.wd3.myworkdayjobs.com)",
   "last_ok": "2026-12-19T19:20:18Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T21:14:13Z",
-  "skip_until": "2026-12-20T22:14:13Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "BlackRock": {
-  "fails_in_a_row": 1,
+  "fails_in_a_row": 2,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (blackrock.wd1.myworkdayjobs.com)",
   "last_ok": null,
   "last_status": "FAIL",
-  "last_try": "2026-12-20T17:47:16Z",
-  "skip_until": "2026-12-20T18:47:16Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "Broadridge": {
   "fails_in_a_row": 2,
@@ -152,47 +152,47 @@
  },
  "CRED": {
   "fails_in_a_row": 0,
-  "jobs_returned": 14,
+  "jobs_returned": 16,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Capital One": {
   "fails_in_a_row": 0,
   "jobs_returned": 6,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Carelon (Elevance Health)": {
-  "fails_in_a_row": 2,
+  "fails_in_a_row": 3,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (elevancehealth.wd1.myworkdayjobs.com)",
   "last_ok": "2026-12-19T19:20:18Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T17:47:16Z",
-  "skip_until": "2026-12-20T18:47:16Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "Cencora": {
   "alerted": 3,
-  "fails_in_a_row": 6,
+  "fails_in_a_row": 7,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (myhrabc.wd5.myworkdayjobs.com)",
   "last_ok": "2026-12-18T23:49:44Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T01:22:23Z",
-  "skip_until": "2026-12-20T02:22:23Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "Cisco": {
-  "fails_in_a_row": 2,
+  "fails_in_a_row": 3,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (cisco.wd5.myworkdayjobs.com)",
   "last_ok": "2026-12-19T19:20:18Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T01:22:23Z",
-  "skip_until": "2026-12-20T02:22:23Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "Citi": {
   "fails_in_a_row": 1,
@@ -207,17 +207,17 @@
   "fails_in_a_row": 0,
   "jobs_returned": 560,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Coinbase": {
   "fails_in_a_row": 0,
   "jobs_returned": 221,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Comscore": {
   "fails_in_a_row": 1,
@@ -230,11 +230,11 @@
  },
  "Coupa": {
   "fails_in_a_row": 0,
-  "jobs_returned": 40,
+  "jobs_returned": 43,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "CrowdStrike": {
   "fails_in_a_row": 1,
@@ -249,9 +249,9 @@
   "fails_in_a_row": 0,
   "jobs_returned": 76,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "DBS": {
   "fails_in_a_row": 4,
@@ -264,108 +264,108 @@
  },
  "Databricks": {
   "fails_in_a_row": 0,
-  "jobs_returned": 744,
+  "jobs_returned": 745,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "DeepIntent": {
   "fails_in_a_row": 0,
   "jobs_returned": 36,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Deliveroo": {
   "fails_in_a_row": 0,
   "jobs_returned": 188,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Deutsche Bank": {
-  "fails_in_a_row": 4,
+  "fails_in_a_row": 5,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (db.wd3.myworkdayjobs.com)",
   "last_ok": "2026-12-19T19:20:18Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T21:14:13Z",
-  "skip_until": "2026-12-20T22:14:13Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "DigitalOcean": {
   "fails_in_a_row": 0,
   "jobs_returned": 115,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Disney": {
   "fails_in_a_row": 0,
   "jobs_returned": 10,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "DoorDash India": {
   "fails_in_a_row": 0,
   "jobs_returned": 14,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Druva": {
   "fails_in_a_row": 0,
   "jobs_returned": 18,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Entrata": {
   "fails_in_a_row": 0,
   "jobs_returned": 35,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Expedia Group": {
   "fails_in_a_row": 0,
   "jobs_returned": 12,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Experian": {
   "fails_in_a_row": 0,
   "jobs_returned": 39,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Experity": {
   "fails_in_a_row": 0,
   "jobs_returned": 3,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "FactSet": {
   "fails_in_a_row": 0,
   "jobs_returned": 5,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Fidelity Investments": {
   "fails_in_a_row": 0,
@@ -389,9 +389,9 @@
   "fails_in_a_row": 0,
   "jobs_returned": 16,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Global Payments (TSYS)": {
   "fails_in_a_row": 3,
@@ -406,25 +406,25 @@
   "fails_in_a_row": 0,
   "jobs_returned": 40,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Google": {
   "fails_in_a_row": 0,
   "jobs_returned": 20,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Groww": {
   "fails_in_a_row": 0,
   "jobs_returned": 10,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Guidewire": {
   "fails_in_a_row": 2,
@@ -439,41 +439,41 @@
   "fails_in_a_row": 0,
   "jobs_returned": 58,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Headout": {
   "fails_in_a_row": 0,
   "jobs_returned": 15,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Hevo Data": {
   "fails_in_a_row": 0,
   "jobs_returned": 39,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Honeywell": {
   "fails_in_a_row": 0,
   "jobs_returned": 100,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Icertis": {
   "fails_in_a_row": 0,
   "jobs_returned": 8,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Intel": {
   "fails_in_a_row": 3,
@@ -488,17 +488,17 @@
   "fails_in_a_row": 0,
   "jobs_returned": 12,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Intuit": {
   "fails_in_a_row": 0,
   "jobs_returned": 6,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Itron": {
   "fails_in_a_row": 2,
@@ -511,43 +511,43 @@
  },
  "JPMorgan Chase": {
   "fails_in_a_row": 0,
-  "jobs_returned": 87,
+  "jobs_returned": 86,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "John Deere": {
   "fails_in_a_row": 0,
   "jobs_returned": 0,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "JumpCloud": {
   "fails_in_a_row": 0,
   "jobs_returned": 31,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Kaseya": {
   "fails_in_a_row": 0,
   "jobs_returned": 76,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "LG Ad Solutions": {
   "fails_in_a_row": 0,
   "jobs_returned": 15,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "LSEG": {
   "fails_in_a_row": 3,
@@ -562,17 +562,17 @@
   "fails_in_a_row": 0,
   "jobs_returned": 22,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Level AI": {
   "fails_in_a_row": 0,
   "jobs_returned": 12,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Light & Wonder": {
   "fails_in_a_row": 2,
@@ -587,18 +587,18 @@
   "fails_in_a_row": 0,
   "jobs_returned": 33,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Lloyds Technology Centre": {
-  "fails_in_a_row": 4,
+  "fails_in_a_row": 5,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (lbg.wd3.myworkdayjobs.com)",
   "last_ok": "2026-12-19T19:20:18Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T21:14:13Z",
-  "skip_until": "2026-12-20T22:14:13Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "Lowe's India": {
   "fails_in_a_row": 2,
@@ -623,50 +623,51 @@
   "fails_in_a_row": 0,
   "jobs_returned": 18,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Microsoft": {
   "fails_in_a_row": 0,
   "jobs_returned": 10,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "ModMed": {
-  "fails_in_a_row": 0,
-  "jobs_returned": 43,
-  "last_error": "",
+  "fails_in_a_row": 1,
+  "jobs_returned": 0,
+  "last_error": "HTTP 429 rate limited (modmed.wd501.myworkdayjobs.com)",
   "last_ok": "2026-12-21T00:29:29Z",
-  "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_status": "FAIL",
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "Momentive Software": {
-  "fails_in_a_row": 2,
+  "fails_in_a_row": 3,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (communitybrands.wd1.myworkdayjobs.com)",
   "last_ok": "2026-12-19T19:20:18Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T17:47:16Z",
-  "skip_until": "2026-12-20T18:47:16Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "MongoDB": {
   "fails_in_a_row": 0,
-  "jobs_returned": 455,
+  "jobs_returned": 453,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Morgan Stanley": {
   "fails_in_a_row": 0,
   "jobs_returned": 20,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Motorola Solutions": {
   "fails_in_a_row": 2,
@@ -681,9 +682,9 @@
   "fails_in_a_row": 0,
   "jobs_returned": 157,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "NVIDIA": {
   "alerted": 3,
@@ -705,85 +706,85 @@
   "skip_until": "2026-12-21T01:29:29Z"
  },
  "Northern Trust": {
-  "fails_in_a_row": 1,
+  "fails_in_a_row": 2,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (ntrs.wd1.myworkdayjobs.com)",
   "last_ok": null,
   "last_status": "FAIL",
-  "last_try": "2026-12-20T17:47:16Z",
-  "skip_until": "2026-12-20T18:47:16Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "Nutanix": {
   "fails_in_a_row": 0,
   "jobs_returned": 20,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Okta": {
   "fails_in_a_row": 0,
-  "jobs_returned": 330,
+  "jobs_returned": 331,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Omnissa": {
   "fails_in_a_row": 0,
   "jobs_returned": 5,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "OneTrust": {
   "fails_in_a_row": 0,
-  "jobs_returned": 109,
+  "jobs_returned": 107,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Onit": {
   "fails_in_a_row": 0,
-  "jobs_returned": 13,
+  "jobs_returned": 14,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Optum (UnitedHealth Group)": {
   "fails_in_a_row": 0,
-  "jobs_returned": 41,
+  "jobs_returned": 44,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Outreach": {
   "fails_in_a_row": 0,
   "jobs_returned": 15,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Palo Alto Networks": {
   "fails_in_a_row": 0,
   "jobs_returned": 15,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Parspec": {
   "fails_in_a_row": 0,
-  "jobs_returned": 15,
+  "jobs_returned": 13,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "PayPal": {
   "fails_in_a_row": 0,
@@ -797,17 +798,17 @@
   "fails_in_a_row": 0,
   "jobs_returned": 188,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "PubMatic": {
   "fails_in_a_row": 0,
-  "jobs_returned": 78,
+  "jobs_returned": 79,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Q2": {
   "fails_in_a_row": 2,
@@ -822,17 +823,17 @@
   "fails_in_a_row": 0,
   "jobs_returned": 51,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Qualcomm": {
   "fails_in_a_row": 0,
   "jobs_returned": 20,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Qualys": {
   "fails_in_a_row": 0,
@@ -853,11 +854,11 @@
  },
  "Razorpay": {
   "fails_in_a_row": 0,
-  "jobs_returned": 24,
+  "jobs_returned": 23,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Red Hat": {
   "fails_in_a_row": 1,
@@ -879,11 +880,11 @@
  },
  "Rippling": {
   "fails_in_a_row": 0,
-  "jobs_returned": 432,
+  "jobs_returned": 431,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Rockwell Automation": {
   "fails_in_a_row": 3,
@@ -898,17 +899,17 @@
   "fails_in_a_row": 0,
   "jobs_returned": 90,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Rubrik": {
   "fails_in_a_row": 0,
-  "jobs_returned": 241,
+  "jobs_returned": 240,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "S&P Global": {
   "fails_in_a_row": 1,
@@ -923,57 +924,57 @@
   "fails_in_a_row": 0,
   "jobs_returned": 5,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Salesforce": {
   "fails_in_a_row": 0,
-  "jobs_returned": 99,
+  "jobs_returned": 98,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Samsara": {
   "fails_in_a_row": 0,
-  "jobs_returned": 309,
+  "jobs_returned": 308,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Saviynt": {
   "fails_in_a_row": 0,
   "jobs_returned": 62,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "ServiceNow": {
   "fails_in_a_row": 0,
   "jobs_returned": 20,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Siemens": {
   "fails_in_a_row": 0,
   "jobs_returned": 18,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Snowflake": {
   "fails_in_a_row": 0,
   "jobs_returned": 405,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "State Street": {
   "fails_in_a_row": 1,
@@ -986,38 +987,37 @@
  },
  "Stripe": {
   "fails_in_a_row": 0,
-  "jobs_returned": 740,
+  "jobs_returned": 738,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Target": {
-  "fails_in_a_row": 2,
+  "fails_in_a_row": 3,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (target.wd5.myworkdayjobs.com)",
   "last_ok": "2026-12-19T19:20:18Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T01:22:23Z",
-  "skip_until": "2026-12-20T02:22:23Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "Teladoc Health": {
-  "fails_in_a_row": 1,
-  "jobs_returned": 0,
-  "last_error": "HTTP 429 rate limited (teladoc.wd503.myworkdayjobs.com)",
-  "last_ok": "2026-12-20T21:14:13Z",
-  "last_status": "FAIL",
-  "last_try": "2026-12-21T00:29:29Z",
-  "skip_until": "2026-12-21T01:29:29Z"
+  "fails_in_a_row": 0,
+  "jobs_returned": 16,
+  "last_error": "",
+  "last_ok": "2026-12-21T06:11:27Z",
+  "last_status": "OK",
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Telstra": {
-  "fails_in_a_row": 4,
+  "fails_in_a_row": 5,
   "jobs_returned": 0,
   "last_error": "HTTP 429 rate limited (telstra.wd3.myworkdayjobs.com)",
   "last_ok": "2026-12-19T19:20:18Z",
   "last_status": "FAIL",
-  "last_try": "2026-12-20T21:14:13Z",
-  "skip_until": "2026-12-20T22:14:13Z"
+  "last_try": "2026-12-21T06:11:27Z",
+  "skip_until": "2026-12-21T07:11:27Z"
  },
  "The Hartford": {
   "fails_in_a_row": 2,
@@ -1032,49 +1032,49 @@
   "fails_in_a_row": 0,
   "jobs_returned": 90,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Toast": {
   "fails_in_a_row": 0,
-  "jobs_returned": 307,
+  "jobs_returned": 306,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "UBS": {
   "fails_in_a_row": 0,
-  "jobs_returned": 43,
+  "jobs_returned": 42,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Uber": {
   "fails_in_a_row": 0,
-  "jobs_returned": 37,
+  "jobs_returned": 38,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Urban Company": {
   "fails_in_a_row": 0,
   "jobs_returned": 10,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Veeva Systems": {
   "fails_in_a_row": 0,
   "jobs_returned": 872,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Visa": {
   "fails_in_a_row": 2,
@@ -1087,19 +1087,19 @@
  },
  "Walmart Global Tech": {
   "fails_in_a_row": 0,
-  "jobs_returned": 87,
+  "jobs_returned": 86,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Warner Music Group": {
   "fails_in_a_row": 0,
   "jobs_returned": 34,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Wells Fargo": {
   "fails_in_a_row": 0,
@@ -1113,9 +1113,9 @@
   "fails_in_a_row": 0,
   "jobs_returned": 7,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Workday": {
   "fails_in_a_row": 2,
@@ -1130,24 +1130,24 @@
   "fails_in_a_row": 0,
   "jobs_returned": 42,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Zeta": {
   "fails_in_a_row": 0,
   "jobs_returned": 32,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  },
  "Zscaler": {
   "fails_in_a_row": 0,
-  "jobs_returned": 343,
+  "jobs_returned": 341,
   "last_error": "",
-  "last_ok": "2026-12-21T00:29:29Z",
+  "last_ok": "2026-12-21T06:11:27Z",
   "last_status": "OK",
-  "last_try": "2026-12-21T00:29:29Z"
+  "last_try": "2026-12-21T06:11:27Z"
  }
 }
